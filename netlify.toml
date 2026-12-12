@@ -1,0 +1,10 @@
+[build]
+  command = "node build-config.js"
+  publish = "public"
+
+# Routing memakai hash (#/...), redirect ini hanya untuk URL yang salah ketik.
+# Header keamanan ada di public/_headers (berlaku juga untuk deploy drag-and-drop).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
