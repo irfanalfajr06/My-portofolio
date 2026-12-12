@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Irfan Kusnadi — Graphic Designer</title>
+<meta name="description" content="CV digital dan portfolio Irfan Kusnadi, Graphic Designer.">
+<meta name="theme-color" content="#eef2f8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Irfan Kusnadi">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>
+/* Terapkan tema sebelum halaman digambar */
+(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
+if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.dataset.theme=t;})();
+</script>
+<style>
+:root{
+  --bg1:#f7f8fb;--bg2:#e6ebf4;--text:#141821;--muted:#4c5567;
+  --glass:rgba(255,255,255,.58);--glass-strong:rgba(255,255,255,.88);--border:rgba(255,255,255,.85);
+  --line:rgba(30,45,80,.12);--shadow:0 10px 40px rgba(45,65,110,.13);--accent:#1f62d6;--accent-ink:#fff;
+  --b1:#a9c8ff;--b2:#d9d3ff;--b3:#bfe6f2;--field:rgba(255,255,255,.75);--danger:#b4232f;
+  --spring:cubic-bezier(.34,1.45,.5,1);--ease:cubic-bezier(.2,.8,.2,1);color-scheme:light;
+}
+:root[data-theme=dark]{
+  --bg1:#0b0e17;--bg2:#121a2e;--text:#eef1f8;--muted:#a9b3c9;
+  --glass:rgba(30,36,54,.55);--glass-strong:rgba(22,27,42,.92);--border:rgba(255,255,255,.11);
+  --line:rgba(255,255,255,.1);--shadow:0 14px 48px rgba(0,0,0,.45);--accent:#7fb0ff;--accent-ink:#08101f;
+  --b1:#1f4aa8;--b2:#3a2b78;--b3:#0f5566;--field:rgba(10,14,26,.6);--danger:#ff8d93;color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--text);background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;min-height:100vh;line-height:1.6;overflow-x:hidden;transition:color .35s,background-color .35s}
+[hidden]{display:none!important}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.025em;overflow-wrap:anywhere}
+h1{font-size:clamp(2.6rem,9vw,5.2rem);font-weight:800}
+h2{font-size:clamp(1.9rem,5vw,2.8rem);margin-bottom:.35em}
+h3{font-size:1.15rem}
+p{overflow-wrap:anywhere}
+.pre{white-space:pre-line}
+.muted{color:var(--muted)}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.i,svg.lucide{width:1.15em;height:1.15em;flex:none}
+
+/* Latar aurora */
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
+.aurora i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.6;
+  background:radial-gradient(closest-side,var(--c),transparent);animation:drift 26s ease-in-out infinite alternate;will-change:transform}
+.aurora i:nth-child(1){--c:var(--b1);top:-30vmax;left:-20vmax}
+.aurora i:nth-child(2){--c:var(--b2);top:20vh;right:-35vmax;animation-duration:34s;animation-delay:-8s}
+.aurora i:nth-child(3){--c:var(--b3);bottom:-35vmax;left:5vw;animation-duration:40s;animation-delay:-15s}
+@keyframes drift{to{transform:translate3d(12vmax,8vmax,0) scale(1.18)}}
+
+.glass{background:var(--glass-strong);border:1px solid var(--border);box-shadow:var(--shadow),inset 0 1px 0 var(--border);border-radius:28px}
+@supports ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+  .glass{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%)}
+}
+.lite .aurora i{animation:none}
+.lite .glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--glass-strong)}
+
+/* Kerangka */
+.top{position:fixed;top:calc(12px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));z-index:30;display:flex;gap:8px}
+main{max-width:1080px;margin:0 auto;padding:calc(76px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) calc(130px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+.view{animation:page .55s var(--ease) both}
+@keyframes page{from{opacity:0;transform:translateY(18px)}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s var(--ease),transform .7s var(--spring)}
+.reveal.in{opacity:1;transform:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:46px;padding:.65em 1.25em;border-radius:999px;
+  border:1px solid var(--border);background:var(--glass);box-shadow:0 4px 16px rgba(20,40,90,.1),inset 0 1px 0 var(--border);
+  font-weight:600;text-decoration:none;color:var(--text);cursor:pointer;transition:transform .35s var(--spring),box-shadow .25s,opacity .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.94)}
+.btn:disabled{opacity:.55;cursor:wait;transform:none}
+.btn.primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 26px color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn.danger{color:var(--danger)}
+.btn.icon{width:46px;padding:0}
+.btn.sm{min-height:40px;padding:.4em .85em;font-size:.9rem}
+.btn.sm.icon{width:40px;padding:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* Hero */
+.hero{display:grid;gap:30px;align-items:center;justify-items:center;text-align:center;min-height:calc(100vh - 220px);min-height:calc(100svh - 220px)}
+.hero .row{justify-content:center;margin-top:24px}
+.frame{width:min(76vw,370px);aspect-ratio:4/5;padding:12px;border-radius:44px;animation:float 8s ease-in-out infinite}
+.frame-in{width:100%;height:100%;border-radius:34px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(150deg,var(--b1),var(--b2));transform:translate(var(--px,0),var(--py,0));transition:transform .3s var(--ease)}
+.frame-in img{width:100%;height:100%;object-fit:cover}
+.mono{font-size:5rem;font-weight:800;letter-spacing:-.05em;opacity:.75}
+@keyframes float{50%{transform:translateY(-10px)}}
+.hero .lead{font-size:clamp(1.05rem,2.4vw,1.3rem);max-width:34ch;margin:14px auto 0}
+.profession{font-size:clamp(1.15rem,3vw,1.6rem);font-weight:600;color:var(--accent);margin-top:8px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:14px}
+.badge::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--dot);box-shadow:0 0 0 4px color-mix(in srgb,var(--dot) 22%,transparent)}
+
+.card{padding:24px;transition:transform .45s var(--spring),box-shadow .3s,opacity .6s var(--ease)}
+@media (hover:hover){.card.reveal.in:hover,.card.lift:hover{transform:translateY(-5px)}}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.stack{display:grid;gap:16px}
+.timeline{position:relative;display:grid;gap:16px;padding-left:24px}
+.timeline::before{content:"";position:absolute;left:5px;top:12px;bottom:12px;width:2px;background:var(--line)}
+.timeline>.card::before{content:"";position:absolute;left:-24px;top:32px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.timeline>.card{position:relative;-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--glass)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem;color:var(--muted);margin:6px 0}
+.meta span{display:inline-flex;gap:6px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-size:.9rem;font-weight:500}
+button.chip{cursor:pointer;min-height:40px}
+button.chip[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.section{margin-top:56px;scroll-margin-top:80px}
+.empty{padding:40px 24px;text-align:center;color:var(--muted)}
+.empty svg{width:34px;height:34px;margin:0 auto 10px}
+.notice{padding:12px 18px;margin-bottom:18px;font-size:.92rem;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-radius:18px}
+
+/* Portfolio */
+.gallery{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}
+.work{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);cursor:zoom-in;background:var(--glass);padding:0;text-align:left;width:100%}
+.work img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.work .cap{position:absolute;left:8px;right:8px;bottom:8px;padding:9px 12px;border-radius:15px;background:var(--glass-strong);line-height:1.3}
+.work .cap b{display:block;font-size:.92rem;overflow-wrap:anywhere}
+.work .cap small{color:var(--muted)}
+@supports (backdrop-filter:blur(2px)){.work .cap{background:var(--glass);backdrop-filter:blur(14px)}}
+@media (hover:hover){.work:hover img{transform:scale(1.07)}}
+.broken{display:grid;place-items:center;width:100%;height:100%;color:var(--muted);font-size:.85rem;text-align:center;padding:12px}
+
+/* Dock */
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:25;display:flex;gap:2px;padding:7px;border-radius:999px;width:min(430px,calc(100vw - 20px));animation:dockin .8s var(--spring) .15s backwards}
+@keyframes dockin{from{opacity:0;transform:translate(-50%,90px)}}
+.dock a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:.66rem;font-weight:600;transition:transform .35s var(--spring),background .25s,color .25s}
+.dock a svg{width:21px;height:21px}
+.dock a:active{transform:scale(.86)}
+.dock a[aria-current=page]{background:var(--accent);color:var(--accent-ink);transform:translateY(-2px)}
+
+/* Modal, lightbox, toast, skeleton */
+.overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,10,22,.55);animation:fade .25s both;overscroll-behavior:contain}
+.overlay.out{animation:fade .2s reverse both}
+.modal{width:100%;max-width:600px;max-height:92vh;max-height:92dvh;overflow:auto;padding:22px 20px calc(22px + env(safe-area-inset-bottom));border-radius:30px 30px 0 0;animation:sheet .45s var(--spring) both;background:var(--glass-strong)!important}
+.lightbox{align-items:center;background:rgba(5,8,16,.92);color:#fff;flex-direction:column;gap:14px;padding:16px}
+.lightbox img{max-height:70vh;max-height:70dvh;border-radius:20px;animation:zoom .45s var(--spring) both;object-fit:contain}
+.lightbox .info{max-width:640px;text-align:center}
+.lightbox .btn{color:#fff;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.2)}
+@keyframes fade{from{opacity:0}}
+@keyframes sheet{from{transform:translateY(60px);opacity:0}}
+@keyframes zoom{from{transform:scale(.86);opacity:0}}
+.toasts{position:fixed;z-index:80;left:12px;right:12px;top:calc(68px + env(safe-area-inset-top));display:grid;justify-items:center;gap:8px;pointer-events:none}
+.toast{pointer-events:auto;padding:11px 18px;border-radius:18px;background:var(--glass-strong);border:1px solid var(--border);box-shadow:var(--shadow);font-weight:600;font-size:.92rem;display:flex;gap:10px;align-items:center;max-width:460px;animation:sheet .4s var(--spring) both}
+.toast.err{color:var(--danger)}
+.skel{border-radius:22px;background:linear-gradient(100deg,var(--glass) 30%,var(--glass-strong) 50%,var(--glass) 70%);background-size:220% 100%;animation:shimmer 1.3s linear infinite}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+
+/* Form & admin */
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:5px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--field);font-size:16px}
+textarea{min-height:100px;resize:vertical}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--accent)}
+.check{display:flex;gap:10px;align-items:center}.check label{margin:0}
+.hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+form{display:grid;gap:14px}
+.preview{max-height:220px;border-radius:16px;margin-top:10px;object-fit:contain}
+.admin-nav{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin}
+.admin-nav a{white-space:nowrap}
+.item{display:flex;gap:12px;align-items:center;padding:14px;border-radius:20px;flex-wrap:wrap}
+.item .grow{flex:1 1 180px;min-width:0}
+.item img{width:56px;height:70px;object-fit:cover;border-radius:12px}
+.login{max-width:420px;margin:6vh auto;padding:28px}
+
+#cv{display:none}
+
+@media (min-width:640px){
+  .gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .overlay:not(.lightbox){align-items:center;padding:20px}
+  .modal{border-radius:30px}
+  .dock a{font-size:.72rem}
+}
+@media (min-width:880px){
+  .hero{grid-template-columns:1.25fr .75fr;text-align:left;justify-items:start}
+  .hero .row{justify-content:flex-start}
+  .hero .lead{margin-inline:0}
+  .hero .visual{order:2;justify-self:end}
+  .frame{width:370px}
+}
+@media (max-width:879px){.hero .visual{order:-1}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* ---------- CV A4 ---------- */
+@page{size:A4;margin:14mm}
+@media print{
+  html,body{background:#fff!important;color:#111!important;min-height:0;overflow:visible}
+  body>*:not(#cv){display:none!important}
+  #cv{display:block!important;font-size:10.5pt;line-height:1.45;color:#111}
+  #cv header{display:flex;justify-content:space-between;gap:8mm;border-bottom:2px solid #173a75;padding-bottom:4mm;margin-bottom:5mm}
+  #cv h1{font-size:24pt;color:#111}
+  #cv .role{color:#173a75;font-weight:700;font-size:12pt}
+  #cv header img{width:30mm;height:38mm;object-fit:cover;border-radius:2mm}
+  #cv h2{font-size:11pt;text-transform:uppercase;letter-spacing:.08em;color:#173a75;border-bottom:1px solid #ccd;margin:5mm 0 2.5mm;padding-bottom:1mm;break-after:avoid}
+  #cv h3{font-size:10.5pt;letter-spacing:0}
+  #cv .e{margin-bottom:3mm;break-inside:avoid}
+  #cv .s{color:#444}
+}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="top">
+  <button class="btn icon" id="install" type="button" aria-label="Pasang aplikasi" title="Pasang aplikasi" hidden><i data-lucide="download"></i></button>
+  <button class="btn icon" id="theme" type="button" aria-label="Ganti tema"></button>
+</div>
+<main id="app" tabindex="-1"></main>
+<nav class="dock glass" id="dock" aria-label="Menu utama"></nav>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<div id="cv"></div>
+<noscript><p style="padding:24px">Aktifkan JavaScript untuk melihat website ini.</p></noscript>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
+<script src="config.js"></script>
+<script>
+'use strict';
+/* ===================== Utilitas ===================== */
+const $ = (s, r = document) => r.querySelector(s);
+const app = $('#app');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3) document.documentElement.classList.add('lite');
+
+/* Pembuat DOM. Semua teks dari database masuk sebagai text node (aman dari XSS). */
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'class') el.className = v;
+    else if (k === 'value') el.value = v;
+    else if (k === 'checked') el.checked = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  el.append(...kids.flat(Infinity).filter(x => x !== null && x !== undefined && x !== false && x !== ''));
+  if (tag === 'select' && props && props.value !== undefined) el.value = props.value;
+  return el;
+}
+const icon = name => h('i', { 'data-lucide': name, class: 'i', 'aria-hidden': 'true' });
+const icons = () => window.lucide && window.lucide.createIcons();
+const safeUrl = u => { try { const x = new URL(u); return x.protocol === 'https:' ? x.href : ''; } catch { return ''; } };
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* mode privat */ } }
+};
+
+function toast(msg, isError) {
+  const t = h('div', { class: 'toast' + (isError ? ' err' : '') }, icon(isError ? 'circle-alert' : 'circle-check'), msg);
+  $('#toasts').append(t); icons();
+  setTimeout(() => t.remove(), isError ? 6000 : 3200);
+}
+
+/* ===================== Tema ===================== */
+function paintTheme() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  const btn = $('#theme');
+  btn.replaceChildren(window.lucide ? icon(dark ? 'sun' : 'moon') : (dark ? '☀' : '☾'));
+  btn.title = dark ? 'Mode terang' : 'Mode gelap';
+  $('meta[name=theme-color]').content = dark ? '#0b0e17' : '#eef2f8';
+  icons();
+}
+$('#theme').addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  const apply = () => { document.documentElement.dataset.theme = next; store.set('theme', next); paintTheme(); };
+  if (document.startViewTransition && !reduced) document.startViewTransition(apply); else apply();
+});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+  if (!store.get('theme')) { document.documentElement.dataset.theme = e.matches ? 'dark' : 'light'; paintTheme(); }
+});
+
+/* ===================== Supabase ===================== */
+const CFG = window.APP_CONFIG || {};
+function isSecretKey(k) {
+  if (k.startsWith('sb_secret_')) return true;
+  try { return JSON.parse(atob(k.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).role === 'service_role'; } catch { return false; }
+}
+let sb = null, setupProblem = '';
+if (!CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY) setupProblem = 'Website belum dihubungkan ke database (config.js masih kosong).';
+else if (isSecretKey(CFG.SUPABASE_ANON_KEY)) setupProblem = 'config.js berisi secret/service role key. Ganti dengan anon / publishable key, lalu ganti (rotate) secret key tersebut di Supabase.';
+else if (!window.supabase) setupProblem = 'Pustaka Supabase gagal dimuat. Periksa koneksi lalu muat ulang.';
+else {
+  try { sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY); }
+  catch { setupProblem = 'SUPABASE_URL di config.js tidak valid.'; }
+}
+
+const emptyData = () => ({ profile: {}, experiences: [], education: [], skills: [], projects: [], settings: {} });
+let data = emptyData();
+const state = { loading: true, error: '', cachedAt: '' };
+const SNAP = 'ik-public-snapshot';
+
+const byOrder = (a, b) => (a.sort_order - b.sort_order) || String(b.start_date || b.created_at || '').localeCompare(String(a.start_date || a.created_at || ''));
+
+async function loadPublic() {
+  if (!sb) { state.loading = false; state.error = setupProblem; return false; }
+  try {
+    const q = (t) => sb.from(t).select('*').eq('is_published', true).order('sort_order');
+    const res = await withTimeout(Promise.all([
+      sb.from('profiles').select('*').limit(1),
+      q('experiences'), q('education'), q('skills'), q('projects'),
+      sb.from('site_settings').select('setting_key,setting_value')
+    ]), 12000);
+    const bad = res.find(r => r.error);
+    if (bad) throw bad.error;
+    data = {
+      profile: res[0].data[0] || {},
+      experiences: res[1].data.sort(byOrder), education: res[2].data.sort(byOrder),
+      skills: res[3].data.sort(byOrder), projects: res[4].data.sort(byOrder),
+      settings: Object.fromEntries(res[5].data.map(r => [r.setting_key, r.setting_value]))
+    };
+    state.error = ''; state.cachedAt = '';
+    store.set(SNAP, JSON.stringify({ at: new Date().toISOString(), data }));
+    return true;
+  } catch (e) {
+    console.warn('Gagal memuat data', e);
+    let snap = null;
+    try { snap = JSON.parse(store.get(SNAP)); } catch { /* abaikan */ }
+    if (snap && snap.data) { data = snap.data; state.cachedAt = snap.at; state.error = ''; }
+    else state.error = navigator.onLine ? 'Koneksi ke database gagal. Silakan coba lagi.' : 'Anda sedang offline dan belum ada data tersimpan.';
+    return false;
+  } finally { state.loading = false; }
+}
+function withTimeout(p, ms) {
+  return new Promise((ok, no) => { const t = setTimeout(() => no(new Error('timeout')), ms); p.then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); no(e); }); });
+}
+
+/* ===================== Komponen publik ===================== */
+let observer = null;
+function observeReveal() {
+  const els = app.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) return els.forEach(e => e.classList.add('in'));
+  observer?.disconnect();
+  observer = new IntersectionObserver(list => list.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); observer.unobserve(en.target); }
+  }), { threshold: .06 });
+  els.forEach(e => observer.observe(e));
+}
+const card = (...kids) => h('article', { class: 'card glass reveal' }, ...kids);
+const empty = (ic, text) => h('div', { class: 'empty glass reveal' }, icon(ic), h('p', null, text));
+const heading = (eyebrow, title) => h('header', { class: 'reveal', style: 'margin-bottom:18px' }, h('p', { class: 'eyebrow' }, eyebrow), h('h2', null, title));
+const metaLine = (ic, text) => text ? h('span', null, icon(ic), text) : null;
+
+function smartImg(src, alt, eager) {
+  const img = h('img', { alt, loading: eager ? 'eager' : 'lazy', decoding: 'async' });
+  img.addEventListener('error', () => img.replaceWith(h('span', { class: 'broken' }, 'Gambar gagal dimuat')));
+  img.src = src;
+  return img;
+}
+const monthYear = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('id-ID', { month: 'short', year: 'numeric' }) : '';
+function period(x) {
+  if (x.period_label) return x.period_label;
+  const a = monthYear(x.start_date), b = x.is_current ? 'Sekarang' : monthYear(x.end_date);
+  return [a, b].filter(Boolean).join(' – ');
+}
+const years = e => [e.start_year, e.end_year].filter(Boolean).join(' – ');
+
+function waLink() {
+  const n = data.profile.whatsapp_number || '';
+  if (!/^[1-9]\d{8,14}$/.test(n)) return '';
+  const msg = data.settings.whatsapp_message || '';
+  return `https://wa.me/${n}` + (msg ? `?text=${encodeURIComponent(msg)}` : '');
+}
+const waButton = (label, cls = 'btn') => waLink() ? h('a', { class: cls, href: waLink(), target: '_blank', rel: 'noopener noreferrer' }, icon('message-circle'), label) : null;
+const cvButton = () => data.profile.full_name ? h('button', { class: 'btn primary', type: 'button', onclick: downloadCV }, icon('file-down'), 'Download CV') : null;
+
+function expCard(x) {
+  return card(h('h3', null, x.position || x.company),
+    x.position && h('p', null, h('strong', null, x.company)),
+    h('div', { class: 'meta' }, metaLine('calendar', period(x)), metaLine('map-pin', x.location)),
+    x.description && h('p', { class: 'pre muted' }, x.description));
+}
+function eduCard(e) {
+  return card(h('h3', null, e.institution), e.degree && h('p', null, e.degree),
+    h('div', { class: 'meta' }, metaLine('calendar', years(e))),
+    e.description && h('p', { class: 'pre muted' }, e.description));
+}
+function skillGroups() {
+  const groups = {};
+  data.skills.forEach(s => (groups[s.category || 'Other Skills'] ||= []).push(s));
+  return Object.entries(groups);
+}
+
+const views = {
+  home() {
+    const p = data.profile;
+    const status = { available: ['Tersedia untuk bekerja', '#22a559'], limited: ['Ketersediaan terbatas', '#d68a00'], unavailable: ['Sedang tidak tersedia', '#c43d4b'] }[p.availability_status];
+    const name = p.full_name || 'Irfan Kusnadi';
+    const src = safeUrl(p.profile_image);
+    const frameIn = h('div', { class: 'frame-in' }, src ? smartImg(src, 'Foto ' + name, true) : h('span', { class: 'mono', 'aria-hidden': 'true' }, name.split(/\s+/).map(w => w[0]).slice(0, 2).join('')));
+    const hero = h('section', { class: 'hero' },
+      h('div', { class: 'visual' }, h('div', { class: 'frame glass' }, frameIn)),
+      h('div', null,
+        status && h('span', { class: 'badge glass', style: `--dot:${status[1]}` }, status[0]),
+        h('h1', null, name),
+        h('p', { class: 'profession' }, p.profession || 'Graphic Designer'),
+        p.headline && h('p', { class: 'lead muted' }, p.headline),
+        p.location && h('div', { class: 'meta', style: 'justify-content:inherit' }, metaLine('map-pin', p.location)),
+        h('div', { class: 'row' }, cvButton(), waButton('Hubungi Saya'))));
+    if (!reduced && matchMedia('(hover:hover)').matches) {
+      hero.addEventListener('pointermove', e => {
+        frameIn.style.setProperty('--px', ((e.clientX / innerWidth - .5) * 8).toFixed(1) + 'px');
+        frameIn.style.setProperty('--py', ((e.clientY / innerHeight - .5) * 8).toFixed(1) + 'px');
+      });
+    }
+    return hero;
+  },
+  about() {
+    const p = data.profile;
+    const blocks = [['Tentang saya', p.bio, 'user'], ['Latar belakang', p.background, 'graduation-cap'], ['Ketertarikan profesional', p.interests, 'sparkles'], ['Perjalanan karier', p.career_summary, 'route']].filter(b => b[1]);
+    return [
+      heading('Perkenalan', 'About'),
+      blocks.length ? h('div', { class: 'grid' }, blocks.map(([t, v, ic]) => card(h('h3', { class: 'row' }, icon(ic), t), h('p', { class: 'pre muted', style: 'margin-top:8px' }, v)))) : empty('user', 'Perkenalan belum tersedia.'),
+      h('section', { class: 'section', id: 'education' }, heading('Riwayat', 'Pendidikan'),
+        data.education.filter(e => e.kind !== 'course').length ? h('div', { class: 'timeline' }, data.education.filter(e => e.kind !== 'course').map(eduCard)) : empty('graduation-cap', 'Belum ada data pendidikan.'),
+        data.education.some(e => e.kind === 'course') && h('div', { class: 'section' }, heading('Pengembangan diri', 'Kelas & Pelatihan'), h('div', { class: 'grid' }, data.education.filter(e => e.kind === 'course').map(eduCard)))),
+      h('section', { class: 'section', id: 'skills' }, heading('Kemampuan', 'Skills'),
+        data.skills.length ? h('div', { class: 'grid' }, skillGroups().map(([cat, list]) => card(h('h3', null, cat),
+          h('div', { class: 'chips' }, list.map(s => h('span', { class: 'chip', title: s.description || null }, s.name))),
+          list.filter(s => s.description).map(s => h('p', { class: 'hint' }, `${s.name}: ${s.description}`))))) : empty('wrench', 'Belum ada data kemampuan.'))
+    ];
+  },
+  experience() {
+    const work = data.experiences.filter(x => x.kind !== 'organization'), org = data.experiences.filter(x => x.kind === 'organization');
+    return [
+      heading('Perjalanan', 'Experience'),
+      work.length ? h('div', { class: 'timeline' }, work.map(expCard)) : empty('briefcase', 'Belum ada pengalaman kerja.'),
+      org.length > 0 && h('section', { class: 'section' }, heading('Organisasi', 'Pengalaman Organisasi'), h('div', { class: 'timeline' }, org.map(expCard)))
+    ];
+  },
+  portfolio() {
+    const list = data.projects.filter(p => safeUrl(p.image_url));
+    const cats = [...new Set(list.map(p => p.category).filter(Boolean))];
+    const gallery = h('div', { class: 'gallery' });
+    const draw = cat => {
+      const shown = cat ? list.filter(p => p.category === cat) : list;
+      gallery.replaceChildren(...shown.map((p, i) => h('button', { class: 'work reveal', type: 'button', 'aria-label': 'Lihat ' + p.title, onclick: () => lightbox(shown, i) },
+        smartImg(safeUrl(p.image_url), p.title),
+        h('span', { class: 'cap' }, h('b', null, p.title), h('small', null, [p.category, p.project_year].filter(Boolean).join(' · '))))));
+    };
+    const chips = cats.length > 1 ? h('div', { class: 'chips' }, ['', ...cats].map(c => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(!c), onclick: e => {
+      chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); draw(c); observeReveal();
+    } }, c || 'Semua'))) : null;
+    draw('');
+    const ext = safeUrl(data.settings.external_portfolio_url || '');
+    return [
+      heading('Karya', 'Portfolio'), chips,
+      list.length ? gallery : empty('image', 'Belum ada karya yang dipublikasikan.'),
+      ext && h('p', { class: 'row section', style: 'justify-content:center' }, h('a', { class: 'btn', href: ext, target: '_blank', rel: 'noopener noreferrer' }, icon('external-link'), 'Lihat referensi karya lainnya'))
+    ];
+  },
+  contact() {
+    const s = data.settings, email = /^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(s.contact_email || '') ? s.contact_email : '', ig = safeUrl(s.instagram_url || '');
+    const any = waLink() || email || ig;
+    return [
+      heading('Mari terhubung', 'Contact'),
+      any ? h('div', { class: 'card glass reveal', style: 'max-width:620px' },
+        h('p', { class: 'muted' }, 'Butuh desain atau ingin membahas peluang kerja? Silakan hubungi saya.'),
+        h('div', { class: 'row', style: 'margin-top:18px' }, waButton('Chat WhatsApp', 'btn primary'),
+          email && h('a', { class: 'btn', href: 'mailto:' + email }, icon('mail'), 'Email'),
+          ig && h('a', { class: 'btn', href: ig, target: '_blank', rel: 'noopener noreferrer' }, icon('instagram'), 'Instagram')),
+        data.profile.location && h('div', { class: 'meta', style: 'margin-top:16px' }, metaLine('map-pin', data.profile.location)))
+        : empty('message-circle', 'Informasi kontak belum tersedia.')
+    ];
+  }
+};
+
+/* ===================== Modal & lightbox ===================== */
+function openOverlay(content, { cls = '', label = 'Dialog', onClose } = {}) {
+  const prev = document.activeElement;
+  const ov = h('div', { class: 'overlay ' + cls, role: 'dialog', 'aria-modal': 'true', 'aria-label': label, tabindex: '-1' }, content);
+  let closed = false;
+  const close = () => {
+    if (closed) return; closed = true;
+    document.removeEventListener('keydown', key);
+    ov.classList.add('out');
+    setTimeout(() => { ov.remove(); if (!$('.overlay')) document.body.style.overflow = ''; prev?.focus?.(); }, reduced ? 0 : 200);
+    onClose?.();
+  };
+  const key = e => {
+    if ($('#app') && [...document.querySelectorAll('.overlay')].pop() !== ov) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') {
+      const f = [...ov.querySelectorAll('button,a[href],input,select,textarea')].filter(x => !x.disabled && x.offsetParent !== null);
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  };
+  ov.addEventListener('pointerdown', e => { if (e.target === ov && cls !== 'form') close(); });
+  document.addEventListener('keydown', key);
+  document.body.append(ov); document.body.style.overflow = 'hidden'; ov.focus(); icons();
+  ov.close = close;
+  return ov;
+}
+function lightbox(list, index) {
+  const box = h('div', { style: 'display:contents' });
+  let ov, startX = null;
+  const show = i => {
+    index = (i + list.length) % list.length;
+    const p = list[index];
+    box.replaceChildren(
+      smartImg(safeUrl(p.image_url), p.title, true),
+      h('div', { class: 'info' }, h('h3', null, p.title), h('p', { style: 'opacity:.75' }, [p.category, p.project_year].filter(Boolean).join(' · ')), p.description && h('p', { class: 'pre' }, p.description)),
+      h('div', { class: 'row' },
+        list.length > 1 && h('button', { class: 'btn icon', type: 'button', 'aria-label': 'Sebelumnya', onclick: () => show(index - 1) }, '‹'),
+        h('button', { class: 'btn', type: 'button', onclick: () => ov.close() }, 'Tutup'),
+        list.length > 1 && h('button', { class: 'btn icon', type: 'button', 'aria-label': 'Berikutnya', onclick: () => show(index + 1) }, '›')));
+  };
+  show(index);
+  ov = openOverlay(box, { cls: 'lightbox', label: 'Pratinjau karya' });
+  ov.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  ov.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - startX; if (startX !== null && Math.abs(d) > 60) show(index + (d < 0 ? 1 : -1)); }, { passive: true });
+}
+function confirmBox(title, text, yes = 'Hapus') {
+  return new Promise(resolve => {
+    let answer = false, ov;
+    ov = openOverlay(h('div', { class: 'modal glass' }, h('h3', null, title), h('p', { class: 'muted', style: 'margin:10px 0 18px' }, text),
+      h('div', { class: 'row', style: 'justify-content:flex-end' },
+        h('button', { class: 'btn', type: 'button', onclick: () => ov.close() }, 'Batal'),
+        h('button', { class: 'btn danger', type: 'button', onclick: () => { answer = true; ov.close(); } }, yes))),
+      { label: title, onClose: () => resolve(answer) });
+  });
+}
+
+/* ===================== CV (cetak / simpan PDF) ===================== */
+function buildCV() {
+  const p = data.profile, s = data.settings, root = $('#cv');
+  const sec = (title, items) => items.length ? [h('h2', null, title), items] : null;
+  const exp = x => h('div', { class: 'e' }, h('h3', null, [x.position, x.company].filter(Boolean).join(' — ')), h('div', { class: 's' }, [period(x), x.location].filter(Boolean).join(' · ')), x.description && h('p', { class: 'pre' }, x.description));
+  const edu = e => h('div', { class: 'e' }, h('h3', null, e.institution), h('div', { class: 's' }, [e.degree, years(e)].filter(Boolean).join(' · ')), e.description && h('p', { class: 'pre' }, e.description));
+  const photo = s.cv_show_photo !== 'false' && safeUrl(p.profile_image);
+  const contact = [p.location, p.whatsapp_number && 'WhatsApp: +' + p.whatsapp_number, s.contact_email, s.instagram_url, location.origin + location.pathname].filter(Boolean);
+  root.replaceChildren(...[
+    h('header', null, h('div', null, h('h1', null, p.full_name), h('div', { class: 'role' }, p.profession), contact.map(c => h('div', { class: 's' }, c))), photo && h('img', { src: photo, alt: '' })),
+    sec('Profil', [p.bio, p.background, p.interests, p.career_summary].filter(Boolean).map(t => h('p', { class: 'pre' }, t))),
+    sec('Pengalaman Kerja', data.experiences.filter(x => x.kind !== 'organization').map(exp)),
+    sec('Pendidikan', data.education.filter(e => e.kind !== 'course').map(edu)),
+    sec('Kemampuan', skillGroups().map(([c, l]) => h('p', null, h('strong', null, c + ': '), l.map(x => x.name).join(', ')))),
+    sec('Pengalaman Organisasi', data.experiences.filter(x => x.kind === 'organization').map(exp)),
+    sec('Kelas & Pelatihan', data.education.filter(e => e.kind === 'course').map(edu))
+  ].flat(Infinity).filter(Boolean));
+  return root;
+}
+async function downloadCV(ev) {
+  const btn = ev.currentTarget; btn.disabled = true;
+  const fresh = await loadPublic();
+  if (!fresh && state.cachedAt) toast('Offline: CV memakai data tersimpan terakhir.', true);
+  buildCV();
+  const img = $('#cv img');
+  if (img) await Promise.race([img.decode().catch(() => img.remove()), new Promise(r => setTimeout(r, 4000))]);
+  btn.disabled = false;
+  if (typeof window.print !== 'function') return toast('Browser ini tidak mendukung cetak. Buka di Chrome atau Safari.', true);
+  toast('Pilih "Simpan sebagai PDF" pada dialog cetak.');
+  window.print();
+}
+window.addEventListener('beforeprint', () => { if (data.profile.full_name) { buildCV(); document.title = 'CV - ' + data.profile.full_name; } });
+window.addEventListener('afterprint', () => { document.title = 'Irfan Kusnadi — Graphic Designer'; });
+
+/* ===================== Router ===================== */
+const DOCK = [['home', 'Home', 'house'], ['about', 'About', 'user'], ['experience', 'Experience', 'briefcase'], ['portfolio', 'Portfolio', 'layout-grid'], ['contact', 'Contact', 'message-circle']];
+function drawDock(active) {
+  const dock = $('#dock');
+  if (!dock.children.length) dock.append(...DOCK.map(([id, label, ic]) => h('a', { href: '#/' + id, 'data-id': id }, icon(ic), h('span', null, label))));
+  dock.querySelectorAll('a').forEach(a => a.dataset.id === active ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+}
+function parseRoute() { const [a = '', b = ''] = location.hash.replace(/^#\/?/, '').split('/'); return [a || 'home', b]; }
+
+let lastRoute = '';
+function render() {
+  const [route, sub] = parseRoute();
+  document.querySelectorAll('.overlay').forEach(o => o.close?.());
+  if (route === 'admin') { $('#dock').hidden = true; lastRoute = route; return renderAdmin(sub); }
+  $('#dock').hidden = false;
+  const anchor = route === 'education' || route === 'skills' ? route : '';
+  const name = anchor ? 'about' : (views[route] ? route : 'home');
+  drawDock(name);
+  const view = h('div', { class: 'view' });
+  if (state.loading) {
+    view.append(h('div', { class: 'stack', 'aria-label': 'Memuat data' }, [320, 110, 110].map(n => h('div', { class: 'skel', style: `height:${n}px` }))));
+  } else {
+    if (state.error) view.append(h('div', { class: 'notice glass', role: 'alert' }, h('span', null, state.error), h('button', { class: 'btn sm', type: 'button', onclick: retry }, 'Coba lagi')));
+    else if (state.cachedAt) view.append(h('div', { class: 'notice glass' }, h('span', null, 'Mode offline: menampilkan data per ' + new Date(state.cachedAt).toLocaleString('id-ID') + '.'), h('button', { class: 'btn sm', type: 'button', onclick: retry }, 'Perbarui')));
+    view.append(...[views[name]()].flat(Infinity).filter(Boolean));
+  }
+  app.replaceChildren(view);
+  icons(); observeReveal();
+  if (anchor && !state.loading) $('#' + anchor)?.scrollIntoView();
+  else if (lastRoute !== route) scrollTo(0, 0);
+  lastRoute = route;
+}
+async function retry() { state.loading = true; render(); await loadPublic(); render(); }
+window.addEventListener('hashchange', render);
+
+/* ===================== ADMIN ===================== */
+const SECTIONS = [['overview', 'Overview'], ['profil', 'Profil'], ['tentang', 'Tentang Saya'], ['pengalaman', 'Pengalaman Kerja'], ['pendidikan', 'Pendidikan'], ['skills', 'Skills'], ['portfolio', 'Portfolio'], ['kontak', 'Kontak'], ['pengaturan', 'Pengaturan']];
+const F = (name, label, type = 'text', extra = {}) => ({ name, label, type, ...extra });
+const PUB = F('is_published', 'Tampilkan di website', 'checkbox');
+const TABLES = {
+  pengalaman: { table: 'experiences', one: 'pengalaman', title: r => [r.position, r.company].filter(Boolean).join(' — '), sub: r => [r.kind === 'organization' ? 'Organisasi' : 'Kerja', period(r)].filter(Boolean).join(' · '), fields: [
+    F('kind', 'Jenis', 'select', { options: [['work', 'Pengalaman kerja'], ['organization', 'Organisasi']] }),
+    F('company', 'Perusahaan / organisasi', 'text', { required: true }), F('position', 'Jabatan'), F('location', 'Lokasi'),
+    F('start_date', 'Tanggal mulai', 'date'), F('end_date', 'Tanggal selesai', 'date'), F('is_current', 'Masih bekerja di sini', 'checkbox'),
+    F('period_label', 'Teks periode', 'text', { hint: 'Opsional, menggantikan tanggal. Contoh: Sekitar 5 bulan' }),
+    F('description', 'Deskripsi pekerjaan', 'textarea'), PUB] },
+  pendidikan: { table: 'education', one: 'pendidikan', title: r => r.institution, sub: r => [r.degree, years(r)].filter(Boolean).join(' · '), fields: [
+    F('kind', 'Jenis', 'select', { options: [['formal', 'Pendidikan formal'], ['pesantren', 'Pondok pesantren'], ['course', 'Kelas / pelatihan']] }),
+    F('institution', 'Nama institusi', 'text', { required: true }), F('degree', 'Jenjang / program'),
+    F('start_year', 'Tahun masuk', 'number'), F('end_year', 'Tahun selesai', 'number'), F('description', 'Keterangan tambahan', 'textarea'), PUB] },
+  skills: { table: 'skills', one: 'skill', title: r => r.name, sub: r => r.category, fields: [
+    F('name', 'Nama kemampuan', 'text', { required: true }),
+    F('category', 'Kategori', 'text', { required: true, list: ['Design Skills', 'Software Skills', 'Technical Skills', 'Other Skills'] }),
+    F('description', 'Keterangan (opsional)', 'textarea'), PUB] },
+  portfolio: { table: 'projects', one: 'karya', title: r => r.title, sub: r => [r.category, r.project_year].filter(Boolean).join(' · '), thumb: r => r.image_url, image: { url: 'image_url', path: 'image_path', folder: 'projects', required: true }, fields: [
+    F('title', 'Judul', 'text', { required: true }), F('category', 'Kategori'), F('project_year', 'Tahun', 'number'), F('description', 'Deskripsi (opsional)', 'textarea'), PUB] }
+};
+
+/* ---------- Gambar ---------- */
+const BUCKET = 'portfolio';
+async function prepareImage(file) {
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) throw new Error('Format harus JPG, PNG, atau WebP. Foto HEIC perlu diubah ke JPG dulu.');
+  if (file.size > 15 * 1024 * 1024) throw new Error('Ukuran file maksimal 15 MB.');
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image(); img.src = url;
+    await img.decode().catch(() => { throw new Error('File gambar rusak atau tidak bisa dibaca.'); });
+    const scale = Math.min(1, 1800 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = h('canvas'); c.width = Math.round(img.naturalWidth * scale); c.height = Math.round(img.naturalHeight * scale);
+    const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, c.width, c.height);
+    const toBlob = type => new Promise(r => c.toBlob(r, type, .86));
+    let blob = await toBlob('image/webp');
+    if (!blob || blob.type !== 'image/webp') { // browser tanpa encoder WebP: pakai JPEG berlatar putih
+      ctx.globalCompositeOperation = 'destination-over'; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+      blob = await toBlob('image/jpeg');
+    }
+    if (!blob || blob.size > 5 * 1024 * 1024) throw new Error('Gambar masih lebih dari 5 MB setelah dikompres.');
+    return blob;
+  } finally { URL.revokeObjectURL(url); }
+}
+async function upload(blob, folder) {
+  const path = `${folder}/${crypto.randomUUID()}.${blob.type === 'image/webp' ? 'webp' : 'jpg'}`;
+  const { error } = await sb.storage.from(BUCKET).upload(path, blob, { contentType: blob.type, cacheControl: '31536000' });
+  if (error) throw new Error('Upload gagal: ' + error.message);
+  return { path, url: sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl };
+}
+async function removeFile(path) {
+  if (!path) return;
+  const { error } = await sb.storage.from(BUCKET).remove([path]);
+  if (error) toast('Data tersimpan, tetapi file lama gagal dihapus. Gunakan Pengaturan > Bersihkan file.', true);
+}
+const loadsAsImage = url => new Promise(resolve => {
+  const i = new Image(), t = setTimeout(() => resolve(false), 10000);
+  i.onload = () => { clearTimeout(t); resolve(true); }; i.onerror = () => { clearTimeout(t); resolve(false); }; i.src = url;
+});
+
+/* Input gambar: galeri atau URL, dengan pratinjau. File baru diunggah saat disimpan. */
+function imageField(current) {
+  let file = null, removed = false, objectUrl = '';
+  const preview = h('div');
+  const show = src => preview.replaceChildren(src ? h('img', { class: 'preview', src, alt: 'Pratinjau gambar', onerror: () => preview.replaceChildren(h('p', { class: 'hint', style: 'color:var(--danger)' }, 'Gambar tidak bisa dimuat dari alamat ini.')) }) : h('p', { class: 'hint' }, 'Belum ada gambar.'));
+  const fileInput = h('input', { type: 'file', id: 'f_file', accept: 'image/jpeg,image/png,image/webp', onchange: e => {
+    file = e.target.files[0] || null; removed = false;
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    objectUrl = file ? URL.createObjectURL(file) : '';
+    urlInput.value = ''; show(objectUrl || current.url);
+  } });
+  const urlInput = h('input', { type: 'url', id: 'f_url', placeholder: 'https://...', onchange: e => { file = null; fileInput.value = ''; removed = false; show(safeUrl(e.target.value.trim()) || current.url); } });
+  show(current.url);
+  return {
+    node: h('div', null, h('label', { for: 'f_file' }, 'Upload dari galeri'), fileInput,
+      h('label', { for: 'f_url', style: 'margin-top:12px' }, 'atau URL gambar langsung'), urlInput,
+      h('p', { class: 'hint' }, 'Upload lebih disarankan: URL luar bisa rusak sewaktu-waktu. Tautan halaman (pin.it, Google Drive) bukan URL gambar.'),
+      preview, h('button', { class: 'btn sm danger', type: 'button', style: 'margin-top:8px', onclick: () => { file = null; removed = true; fileInput.value = ''; urlInput.value = ''; show(''); } }, 'Hapus gambar')),
+    async resolve() {
+      if (file) { const up = await upload(await prepareImage(file), current.folder); return { url: up.url, path: up.path, uploaded: up.path }; }
+      const typed = urlInput.value.trim();
+      if (typed) {
+        const url = safeUrl(typed);
+        if (!url) throw new Error('URL gambar harus diawali https://');
+        if (!await loadsAsImage(url)) throw new Error('URL tersebut tidak bisa dimuat sebagai gambar.');
+        return { url, path: '' };
+      }
+      return removed ? { url: '', path: '' } : { url: current.url, path: current.path };
+    }
+  };
+}
+
+/* ---------- Form generik ---------- */
+function control(f, value) {
+  const id = 'f_' + f.name;
+  if (f.type === 'checkbox') return h('div', { class: 'check' }, h('input', { type: 'checkbox', id, name: f.name, checked: !!value }), h('label', { for: id }, f.label));
+  let input, listEl = null;
+  if (f.type === 'textarea') input = h('textarea', { id, name: f.name, maxlength: 4000, value: value ?? '' });
+  else if (f.type === 'select') input = h('select', { id, name: f.name, value: value ?? f.options[0][0] }, f.options.map(([v, t]) => h('option', { value: v }, t)));
+  else {
+    if (f.list) listEl = h('datalist', { id: id + '_l' }, f.list.map(v => h('option', { value: v })));
+    input = h('input', { type: f.type, id, name: f.name, value: value ?? '', required: f.required, maxlength: 300, list: listEl && id + '_l', min: f.type === 'number' ? 1950 : null, max: f.type === 'number' ? 2100 : null, inputmode: f.inputmode });
+  }
+  return h('div', null, h('label', { for: id }, f.label), input, listEl, f.hint && h('p', { class: 'hint' }, f.hint));
+}
+function readForm(form, fields) {
+  const out = {};
+  for (const f of fields) {
+    const el = form.elements.namedItem(f.name);
+    if (f.type === 'checkbox') out[f.name] = el.checked;
+    else if (f.type === 'number') out[f.name] = el.value === '' ? null : Number(el.value);
+    else if (f.type === 'date') out[f.name] = el.value || null;
+    else out[f.name] = el.value.trim();
+    if (f.required && !out[f.name]) throw new Error(f.label + ' wajib diisi.');
+  }
+  if (out.start_date && out.end_date && out.end_date < out.start_date) throw new Error('Tanggal selesai lebih awal dari tanggal mulai.');
+  if (out.start_year && out.end_year && out.end_year < out.start_year) throw new Error('Tahun selesai lebih awal dari tahun masuk.');
+  return out;
+}
+/* Tangani error Supabase; update yang ditolak RLS tidak menghasilkan baris. */
+function must(res, needRow = true) {
+  if (res.error) {
+    if (/jwt|token/i.test(res.error.message)) { sessionExpired(); throw new Error('Sesi berakhir. Silakan login lagi.'); }
+    throw new Error(res.error.message);
+  }
+  if (needRow && (!res.data || !res.data.length)) throw new Error('Tidak ada data yang berubah. Sesi berakhir atau akun tidak punya akses.');
+  return res.data;
+}
+async function busy(btn, fn) {
+  const label = [...btn.childNodes]; btn.disabled = true; btn.textContent = 'Memproses…';
+  try { await fn(); } catch (e) { toast(e.message || 'Terjadi kesalahan.', true); }
+  finally { btn.disabled = false; btn.replaceChildren(...label); }
+}
+
+function editModal(cfg, row, rows, done) {
+  const img = cfg.image ? imageField({ url: row?.[cfg.image.url] || '', path: row?.[cfg.image.path] || '', folder: cfg.image.folder }) : null;
+  const save = h('button', { class: 'btn primary', type: 'submit' }, 'Simpan');
+  let ov;
+  const form = h('form', { novalidate: true, onsubmit: e => {
+    e.preventDefault();
+    busy(save, async () => {
+      const payload = readForm(form, cfg.fields);
+      let uploaded = '';
+      try {
+        if (img) {
+          const r = await img.resolve(); uploaded = r.uploaded || '';
+          if (cfg.image.required && !r.url) throw new Error('Gambar wajib diisi.');
+          payload[cfg.image.url] = r.url; payload[cfg.image.path] = r.path;
+        }
+        if (row) must(await sb.from(cfg.table).update(payload).eq('id', row.id).select());
+        else {
+          payload.sort_order = rows.length ? Math.min(...rows.map(r => r.sort_order)) - 1 : 1;
+          must(await sb.from(cfg.table).insert(payload).select());
+        }
+      } catch (err) { if (uploaded) await removeFile(uploaded); throw err; }
+      // File lama dihapus hanya setelah database berhasil diperbarui.
+      if (img && row?.[cfg.image.path] && row[cfg.image.path] !== payload[cfg.image.path]) await removeFile(row[cfg.image.path]);
+      toast('Data berhasil disimpan.'); ov.close(); done();
+    });
+  } },
+    cfg.fields.map(f => control(f, row ? row[f.name] : (f.name === 'is_published' ? true : f.name === 'category' && cfg.table === 'skills' ? 'Design Skills' : undefined))),
+    img?.node,
+    h('div', { class: 'row', style: 'justify-content:flex-end' }, h('button', { class: 'btn', type: 'button', onclick: () => ov.close() }, 'Batal'), save));
+  const title = (row ? 'Ubah ' : 'Tambah ') + cfg.one;
+  ov = openOverlay(h('div', { class: 'modal glass' }, h('h3', { style: 'margin-bottom:16px' }, title), form), { cls: 'form', label: title });
+}
+
+async function listPage(cfg, box, alive) {
+  const rows = must(await sb.from(cfg.table).select('*').order('sort_order'), false).sort(byOrder);
+  if (!alive()) return;
+  const reload = () => renderAdmin(parseRoute()[1]);
+  const list = h('div', { class: 'stack' });
+  const move = (btn, i, d) => busy(btn, async () => {
+    const next = [...rows]; [next[i], next[i + d]] = [next[i + d], next[i]];
+    const results = await Promise.all(next.map((r, n) => sb.from(cfg.table).update({ sort_order: n + 1 }).eq('id', r.id).select()));
+    results.forEach(r => must(r));
+    reload();
+  });
+  const draw = term => {
+    const t = term.toLowerCase();
+    const shown = rows.filter(r => (cfg.title(r) + ' ' + cfg.sub(r)).toLowerCase().includes(t));
+    list.replaceChildren(...(shown.length ? shown.map(r => {
+      const i = rows.indexOf(r);
+      return h('div', { class: 'item glass' },
+        cfg.thumb && h('img', { src: safeUrl(cfg.thumb(r)), alt: '', loading: 'lazy' }),
+        h('div', { class: 'grow' }, h('strong', null, cfg.title(r)), h('p', { class: 'hint' }, [r.is_published ? 'Tayang' : 'Draf', cfg.sub(r)].filter(Boolean).join(' · '))),
+        h('div', { class: 'row' },
+          h('button', { class: 'btn sm icon', type: 'button', 'aria-label': 'Naikkan', disabled: !!t || i === 0, onclick: e => move(e.currentTarget, i, -1) }, '↑'),
+          h('button', { class: 'btn sm icon', type: 'button', 'aria-label': 'Turunkan', disabled: !!t || i === rows.length - 1, onclick: e => move(e.currentTarget, i, 1) }, '↓'),
+          h('button', { class: 'btn sm', type: 'button', onclick: e => busy(e.currentTarget, async () => { must(await sb.from(cfg.table).update({ is_published: !r.is_published }).eq('id', r.id).select()); toast(r.is_published ? 'Disembunyikan dari website.' : 'Dipublikasikan.'); reload(); }) }, r.is_published ? 'Sembunyikan' : 'Publikasikan'),
+          h('button', { class: 'btn sm', type: 'button', onclick: () => editModal(cfg, r, rows, reload) }, 'Ubah'),
+          h('button', { class: 'btn sm danger', type: 'button', onclick: async e => {
+            const btn = e.currentTarget;
+            if (!await confirmBox('Hapus data?', `"${cfg.title(r)}" akan dihapus permanen.`)) return;
+            busy(btn, async () => {
+              must(await sb.from(cfg.table).delete().eq('id', r.id).select());
+              if (cfg.image) await removeFile(r[cfg.image.path]);
+              toast('Data berhasil dihapus.'); reload();
+            });
+          } }, 'Hapus')));
+    }) : [empty('inbox', t ? 'Tidak ditemukan.' : 'Belum ada data.')]));
+    list.querySelectorAll('.reveal').forEach(x => x.classList.add('in'));
+    icons();
+  };
+  let timer;
+  box.append(h('div', { class: 'row', style: 'margin-bottom:14px' },
+    h('button', { class: 'btn primary', type: 'button', onclick: () => editModal(cfg, null, rows, reload) }, icon('plus'), 'Tambah ' + cfg.one),
+    rows.length > 6 && h('input', { type: 'search', placeholder: 'Cari…', 'aria-label': 'Cari', style: 'flex:1 1 180px;width:auto', oninput: e => { clearTimeout(timer); timer = setTimeout(() => draw(e.target.value), 200); } })), list);
+  draw('');
+}
+
+/* ---------- Profil, Tentang, Kontak, Pengaturan ---------- */
+const getProfile = async () => must(await sb.from('profiles').select('*').limit(1), false)[0];
+const getSettings = async () => Object.fromEntries(must(await sb.from('site_settings').select('setting_key,setting_value'), false).map(r => [r.setting_key, r.setting_value]));
+const saveProfile = async (id, payload) => must(id ? await sb.from('profiles').update(payload).eq('id', id).select() : await sb.from('profiles').insert(payload).select());
+const saveSettings = async obj => must(await sb.from('site_settings').upsert(Object.entries(obj).map(([setting_key, setting_value]) => ({ setting_key, setting_value })), { onConflict: 'setting_key' }).select());
+
+function singleForm(box, fields, values, onSave, extra) {
+  const save = h('button', { class: 'btn primary', type: 'submit' }, 'Simpan perubahan');
+  const form = h('form', { class: 'card glass', novalidate: true, onsubmit: e => { e.preventDefault(); busy(save, async () => { await onSave(readForm(form, fields)); toast('Data berhasil disimpan.'); }); } },
+    fields.map(f => control(f, values[f.name])), extra, save);
+  box.append(form);
+}
+
+const adminPages = {
+  async overview(box, alive) {
+    const names = ['experiences', 'education', 'skills', 'projects'];
+    const [p, s, ...res] = await Promise.all([getProfile(), getSettings(), ...names.map(t => sb.from(t).select('is_published'))]);
+    if (!alive()) return;
+    const counts = res.map(r => must(r, false));
+    const todo = [
+      !p?.profile_image && ['Unggah foto profil', 'profil'], !p?.whatsapp_number && ['Isi nomor WhatsApp', 'kontak'],
+      !p?.availability_status && ['Atur status ketersediaan kerja', 'profil'], !counts[3].some(x => x.is_published) && ['Tambahkan karya portfolio', 'portfolio'],
+      !p?.interests && ['Isi ketertarikan profesional', 'tentang'], !s.contact_email && ['Isi email kontak (opsional)', 'kontak']
+    ].filter(Boolean);
+    box.append(h('div', { class: 'grid' }, ['Pengalaman', 'Pendidikan', 'Skills', 'Portfolio'].map((n, i) => h('div', { class: 'card glass' }, h('h3', null, n), h('p', { class: 'muted' }, `${counts[i].filter(x => x.is_published).length} tayang, ${counts[i].filter(x => !x.is_published).length} draf`)))),
+      h('div', { class: 'card glass', style: 'margin-top:16px' }, h('h3', null, todo.length ? 'Yang perlu dilengkapi' : 'Data utama sudah lengkap'),
+        h('div', { class: 'row', style: 'margin-top:12px' }, todo.map(([t, to]) => h('a', { class: 'btn sm', href: '#/admin/' + to }, t)))));
+  },
+  async profil(box, alive) {
+    const p = await getProfile() || {};
+    if (!alive()) return;
+    const img = imageField({ url: p.profile_image || '', path: p.profile_image_path || '', folder: 'profile' });
+    const fields = [F('full_name', 'Nama lengkap', 'text', { required: true }), F('profession', 'Profesi', 'text', { required: true }), F('headline', 'Deskripsi singkat', 'textarea'), F('location', 'Lokasi'),
+      F('availability_status', 'Status ketersediaan', 'select', { options: [['', 'Jangan tampilkan'], ['available', 'Tersedia untuk bekerja'], ['limited', 'Ketersediaan terbatas'], ['unavailable', 'Sedang tidak tersedia']] })];
+    let current = p;
+    const save = h('button', { class: 'btn primary', type: 'submit' }, 'Simpan perubahan');
+    const form = h('form', { class: 'card glass', novalidate: true, onsubmit: e => { e.preventDefault(); busy(save, async () => {
+      const payload = readForm(form, fields);
+      const r = await img.resolve();
+      payload.profile_image = r.url; payload.profile_image_path = r.path;
+      let rows;
+      try { rows = await saveProfile(current.id, payload); } catch (err) { if (r.uploaded) await removeFile(r.uploaded); throw err; }
+      if (current.profile_image_path && current.profile_image_path !== r.path) await removeFile(current.profile_image_path);
+      current = rows[0];
+      toast('Profil berhasil disimpan.');
+      renderAdmin('profil');
+    }); } }, fields.map(f => control(f, p[f.name])), h('h3', null, 'Foto profil'), img.node, save);
+    box.append(form);
+    if (p.id) box.append(h('button', { class: 'btn danger', type: 'button', style: 'margin-top:14px', onclick: async e => {
+      const btn = e.currentTarget;
+      if (!await confirmBox('Kosongkan profil?', 'Deskripsi, lokasi, nomor WhatsApp, dan foto akan dikosongkan. Nama dan profesi tetap.', 'Kosongkan')) return;
+      busy(btn, async () => {
+        await saveProfile(p.id, { headline: '', bio: '', background: '', interests: '', career_summary: '', location: '', availability_status: '', whatsapp_number: '', profile_image: '', profile_image_path: '' });
+        await removeFile(p.profile_image_path); toast('Profil dikosongkan.'); renderAdmin('profil');
+      });
+    } }, 'Kosongkan data profil'));
+  },
+  async tentang(box, alive) {
+    const p = await getProfile() || {};
+    if (!alive()) return;
+    singleForm(box, [F('bio', 'Deskripsi diri', 'textarea'), F('background', 'Latar belakang', 'textarea'), F('interests', 'Ketertarikan profesional', 'textarea'), F('career_summary', 'Ringkasan perjalanan karier', 'textarea')], p, v => saveProfile(p.id, v));
+  },
+  async kontak(box, alive) {
+    const [p = {}, s] = await Promise.all([getProfile(), getSettings()]);
+    if (!alive()) return;
+    singleForm(box, [F('whatsapp_number', 'Nomor WhatsApp', 'tel', { hint: 'Contoh 0812xxxx atau 62812xxxx. Kosongkan untuk menyembunyikan tombol.', inputmode: 'tel' }),
+      F('whatsapp_message', 'Pesan WhatsApp', 'textarea'), F('contact_email', 'Email', 'email'), F('instagram_url', 'URL Instagram (https://)', 'url'),
+      F('external_portfolio_url', 'URL portfolio eksternal (opsional)', 'url', { hint: 'Misalnya tautan board Pinterest. Ditampilkan sebagai tombol di halaman Portfolio.' })],
+      { ...s, whatsapp_number: p.whatsapp_number }, async v => {
+        let n = v.whatsapp_number.replace(/[\s()+.-]/g, '');
+        if (n.startsWith('0')) n = '62' + n.slice(1);
+        else if (n.startsWith('8')) n = '62' + n;
+        if (v.whatsapp_number && !/^[1-9]\d{8,14}$/.test(n)) throw new Error('Nomor WhatsApp tidak valid.');
+        if (v.contact_email && !/^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(v.contact_email)) throw new Error('Format email tidak valid.');
+        for (const k of ['instagram_url', 'external_portfolio_url']) if (v[k] && !safeUrl(v[k])) throw new Error('URL harus diawali https://');
+        const { whatsapp_number, ...settings } = v;
+        await saveProfile(p.id, { whatsapp_number: n });
+        await saveSettings(settings);
+        $('#f_whatsapp_number').value = n;
+      });
+  },
+  async pengaturan(box, alive) {
+    const s = await getSettings();
+    if (!alive()) return;
+    singleForm(box, [F('cv_show_photo', 'Tampilkan foto di CV PDF', 'checkbox')], { cv_show_photo: s.cv_show_photo !== 'false' }, v => saveSettings({ cv_show_photo: String(v.cv_show_photo) }));
+    box.append(h('div', { class: 'card glass', style: 'margin-top:16px' }, h('h3', null, 'File tidak terpakai'), h('p', { class: 'muted', style: 'margin:8px 0 14px' }, 'Menghapus gambar di Storage yang tidak dipakai profil atau portfolio mana pun.'),
+      h('button', { class: 'btn', type: 'button', onclick: e => busy(e.currentTarget, async () => {
+        const files = [];
+        for (const folder of ['profile', 'projects']) {
+          for (let offset = 0; ; offset += 100) {
+            const { data: list, error } = await sb.storage.from(BUCKET).list(folder, { limit: 100, offset });
+            if (error) throw error;
+            list.filter(f => f.id && Date.now() - new Date(f.created_at) > 3600000).forEach(f => files.push(`${folder}/${f.name}`));
+            if (list.length < 100) break;
+          }
+        }
+        const [p, projects] = await Promise.all([getProfile(), sb.from('projects').select('image_path,image_url')]);
+        const used = [...must(projects, false).flatMap(x => [x.image_path, x.image_url]), p?.profile_image_path, p?.profile_image].filter(Boolean);
+        const orphan = files.filter(f => !used.some(u => u === f || u.endsWith('/' + f)));
+        if (!orphan.length) return toast('Tidak ada file yang perlu dibersihkan.');
+        if (!await confirmBox('Bersihkan file?', `${orphan.length} file tak terpakai (berusia lebih dari 1 jam) akan dihapus.`)) return;
+        const { error } = await sb.storage.from(BUCKET).remove(orphan);
+        if (error) throw error;
+        toast(`${orphan.length} file dihapus.`);
+      }) }, 'Bersihkan file')));
+  }
+};
+
+let adminRender = 0, adminOk = false;
+function loginView(message) {
+  const submit = h('button', { class: 'btn primary', type: 'submit' }, 'Masuk');
+  const error = h('p', { role: 'alert', style: 'color:var(--danger)' }, message || '');
+  const form = h('form', { onsubmit: e => {
+    e.preventDefault(); error.textContent = '';
+    busy(submit, async () => {
+      const { error: err } = await sb.auth.signInWithPassword({ email: form.elements.email.value.trim(), password: form.elements.password.value });
+      if (err) { error.textContent = /invalid/i.test(err.message) ? 'Login gagal: email atau password salah.' : 'Login gagal: ' + err.message; return; }
+      await renderAdmin(parseRoute()[1]);
+    });
+  } },
+    h('h2', null, 'Admin'), h('div', null, h('label', { for: 'email' }, 'Email'), h('input', { type: 'email', id: 'email', name: 'email', autocomplete: 'username', required: true })),
+    h('div', null, h('label', { for: 'password' }, 'Password'), h('input', { type: 'password', id: 'password', name: 'password', autocomplete: 'current-password', required: true })),
+    error, submit, h('a', { href: '#/home' }, 'Kembali ke website'));
+  app.replaceChildren(h('div', { class: 'view login glass' }, form));
+}
+function sessionExpired() {
+  if (parseRoute()[0] !== 'admin') return;
+  adminOk = false; adminRender++;
+  document.querySelectorAll('.overlay').forEach(o => o.close?.());
+  loginView('Sesi berakhir. Silakan login lagi.');
+}
+
+async function renderAdmin(sub) {
+  const ticket = ++adminRender, alive = () => ticket === adminRender && parseRoute()[0] === 'admin';
+  if (!sb) return app.replaceChildren(h('div', { class: 'view login glass' }, h('h2', null, 'Admin'), h('p', null, setupProblem)));
+  if (!adminOk) app.replaceChildren(h('div', { class: 'skel', style: 'height:240px' }));
+  try {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!alive()) return;
+    if (!session) { adminOk = false; return loginView(); }
+    const { data: isAdmin, error } = await sb.rpc('is_admin');
+    if (!alive()) return;
+    if (error) throw error;
+    if (!isAdmin) { adminOk = false; await sb.auth.signOut(); return loginView('Akun ini tidak terdaftar sebagai admin.'); }
+    adminOk = true;
+  } catch (e) {
+    if (!alive()) return;
+    return app.replaceChildren(h('div', { class: 'view login glass' }, h('p', { role: 'alert' }, 'Gagal memeriksa sesi: ' + (e.message || 'koneksi terputus')), h('button', { class: 'btn', type: 'button', onclick: () => renderAdmin(sub) }, 'Coba lagi'), ' ', h('a', { href: '#/home' }, 'Kembali')));
+  }
+  const key = SECTIONS.some(s => s[0] === sub) ? sub : 'overview';
+  const box = h('div');
+  const nav = h('nav', { class: 'admin-nav', 'aria-label': 'Menu admin' }, SECTIONS.map(([id, label]) => h('a', { class: 'btn sm' + (id === key ? ' primary' : ''), href: '#/admin/' + id }, label)));
+  app.replaceChildren(h('div', { class: 'view' },
+    h('div', { class: 'row', style: 'justify-content:space-between;margin-bottom:12px' }, h('h2', { style: 'margin:0' }, SECTIONS.find(s => s[0] === key)[1]),
+      h('div', { class: 'row' }, h('a', { class: 'btn sm', href: '#/home' }, 'Lihat website'),
+        h('button', { class: 'btn sm danger', type: 'button', onclick: e => busy(e.currentTarget, async () => { await sb.auth.signOut({ scope: 'local' }); adminOk = false; toast('Anda sudah logout.'); loginView(); }) }, icon('log-out'), 'Logout'))),
+    nav, box));
+  nav.querySelector('.primary')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  const loader = h('div', { class: 'skel', style: 'height:180px' }); box.append(loader);
+  try {
+    const content = h('div');
+    if (TABLES[key]) await listPage(TABLES[key], content, alive); else await adminPages[key](content, alive);
+    if (alive()) { loader.replaceWith(content); icons(); }
+  } catch (e) {
+    if (alive()) loader.replaceWith(h('div', { class: 'empty glass' }, h('p', null, 'Gagal memuat: ' + e.message), h('button', { class: 'btn', type: 'button', onclick: () => renderAdmin(key) }, 'Coba lagi')));
+  }
+  icons();
+}
+async function retryQuiet() { await loadPublic(); if (parseRoute()[0] !== 'admin') render(); }
+
+/* Perubahan dari admin / tab lain: muat ulang saat halaman publik dibuka kembali */
+let lastLoad = Date.now();
+document.addEventListener('visibilitychange', async () => {
+  if (document.hidden || Date.now() - lastLoad < 30000 || parseRoute()[0] === 'admin' || $('.overlay')) return;
+  lastLoad = Date.now(); await loadPublic(); render();
+});
+window.addEventListener('online', () => { if (parseRoute()[0] !== 'admin') retryQuiet(); });
+window.addEventListener('hashchange', e => { if (e.oldURL.includes('#/admin') && !e.newURL.includes('#/admin')) retryQuiet(); });
+sb?.auth.onAuthStateChange(event => { if (event === 'SIGNED_OUT' && adminOk) setTimeout(sessionExpired, 0); });
+
+/* ===================== PWA ===================== */
+let installPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; $('#install').hidden = false; });
+window.addEventListener('appinstalled', () => { $('#install').hidden = true; toast('Aplikasi terpasang.'); });
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+if (isIOS && !navigator.standalone) $('#install').hidden = false;
+$('#install').addEventListener('click', async () => {
+  if (!installPrompt) return toast(isIOS ? 'Di Safari: tekan tombol Bagikan, lalu "Tambah ke Layar Utama".' : 'Buka menu browser lalu pilih "Instal aplikasi".');
+  installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; $('#install').hidden = true;
+});
+if ('serviceWorker' in navigator) {
+  let updating = false;
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    const offer = worker => {
+      const t = h('div', { class: 'toast' }, 'Versi baru tersedia', h('button', { class: 'btn sm primary', type: 'button', onclick: () => { updating = true; worker.postMessage('SKIP_WAITING'); } }, 'Muat ulang'));
+      $('#toasts').append(t);
+    };
+    if (reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
+    reg.addEventListener('updatefound', () => { const w = reg.installing; w?.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) offer(w); }); });
+  }).catch(e => console.warn('Service worker gagal', e));
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (updating) location.reload(); });
+}
+
+/* ===================== Mulai ===================== */
+paintTheme();
+render();
+loadPublic().then(() => { if (parseRoute()[0] !== 'admin') render(); });
+</script>
+</body>
+</html>
