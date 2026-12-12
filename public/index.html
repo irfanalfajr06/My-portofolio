@@ -140,6 +140,46 @@ main{max-width:1080px;margin:0 auto;padding:calc(76px + env(safe-area-inset-top)
 .tilebox small{display:block;margin-top:6px;opacity:.82;font-size:.92rem}
 .tilebox.blue{background:linear-gradient(140deg,#2457e6,#5b3fd6);color:#fff}
 .tilebox.amber{background:var(--c3);color:#2b1c00}
+/* Judul halaman & blok warna */
+.page-head{position:relative;margin:6px 0 40px;padding:14px 16px 18px;width:fit-content;max-width:100%}
+.page-head h1{font-size:clamp(2.7rem,13vw,6rem);line-height:.95;letter-spacing:-.05em;font-weight:850}
+.page-head p{display:inline-block;margin-top:14px;padding:6px 16px;border-radius:999px;background:var(--text);color:var(--bg1);font-weight:700;font-size:.95rem;transform:rotate(-2deg)}
+.page-head .select{inset:0}
+.page-head .cursor{right:-6px;bottom:-28px}
+.section>.block-head h2::before{content:"";display:inline-block;width:.6em;height:.6em;margin-right:.35em;border-radius:5px;background:var(--c2);transform:rotate(12deg)}
+.c-blue,.c-amber,.c-pink,.c-ink{border-radius:28px;border:0;box-shadow:var(--shadow)}
+.c-blue{background:linear-gradient(140deg,#2457e6,#5b3fd6);color:#fff}
+.c-amber{background:#ffb320;color:#2b1c00}
+.c-pink{background:linear-gradient(140deg,#c92a6c,#a8246f);color:#fff}
+.c-ink{background:linear-gradient(140deg,#14204a,#2a1a62);color:#fff}
+.c-blue .muted,.c-amber .muted,.c-pink .muted,.c-ink .muted,.c-blue .meta,.c-amber .meta,.c-pink .meta,.c-ink .meta,.c-blue .hint,.c-amber .hint,.c-pink .hint,.c-ink .hint{color:inherit;opacity:.88}
+.c-blue .chip,.c-pink .chip,.c-ink .chip{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.3)}
+.c-amber .chip{background:rgba(255,255,255,.55);border-color:transparent}
+.paint{padding:26px}
+.paint>svg{width:30px;height:30px;margin-bottom:26px}
+.paint h3{font-size:1.45rem}
+.about-grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.timeline.color::before{width:4px;left:4px;background:linear-gradient(var(--c1),var(--c2),var(--c3))}
+.timeline.color>.card::before{box-shadow:0 0 0 5px var(--bg1);background:var(--text)}
+.timeline.color>.card{padding:26px}
+.timeline.color h3{font-size:1.4rem}
+.when{display:inline-block;margin-bottom:14px;padding:4px 14px;border-radius:999px;background:#fff;color:#14225a;font-size:.82rem;font-weight:800;transform:rotate(-2deg)}
+.filters .chip{font-weight:700;padding-inline:20px}
+.filters{margin:0 0 6px}
+.gallery .work{border-width:6px;border-color:#fff}
+.gallery .work:nth-child(3n+2){border-color:var(--c3)}
+.gallery .work:nth-child(3n){border-color:var(--c2)}
+.soon{position:relative;width:min(62vw,260px);aspect-ratio:4/5;margin:26px auto 40px}
+.soon .face{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;padding:22px;text-align:center;font-weight:800;border-radius:28px}
+.soon svg{width:40px;height:40px}
+.channels{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.tilebox.green{background:linear-gradient(140deg,#11743c,#0c5c4c);color:#fff}
+.tilebox.c-pink{color:#fff}
+@media (min-width:700px){
+  .about-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about-grid>:first-child,.about-grid>:last-child:nth-child(even){grid-column:1/-1}
+  .channels{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+}
 .cta{margin-top:56px;padding:40px 24px;border-radius:36px;text-align:center;color:#fff;background:radial-gradient(90% 120% at 0 0,#e0367f,transparent 60%),radial-gradient(90% 120% at 100% 100%,#2457e6,transparent 65%),#2a1a62}
 .cta h2{max-width:16ch;margin-inline:auto}
 .cta .row{justify-content:center;margin-top:20px}
@@ -154,7 +194,7 @@ main{max-width:1080px;margin:0 auto;padding:calc(76px + env(safe-area-inset-top)
 .timeline{position:relative;display:grid;gap:16px;padding-left:24px}
 .timeline::before{content:"";position:absolute;left:5px;top:12px;bottom:12px;width:2px;background:var(--line)}
 .timeline>.card::before{content:"";position:absolute;left:-24px;top:32px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
-.timeline>.card{position:relative;-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--glass)}
+.timeline>.card{position:relative}
 .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem;color:var(--muted);margin:6px 0}
 .meta span{display:inline-flex;gap:6px;align-items:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -471,6 +511,13 @@ function observeReveal() {
 const card = (...kids) => h('article', { class: 'card glass reveal' }, ...kids);
 const empty = (ic, text) => h('div', { class: 'empty glass reveal' }, icon(ic), h('p', null, text));
 const heading = (eyebrow, title) => h('header', { class: 'reveal', style: 'margin-bottom:18px' }, h('p', { class: 'eyebrow' }, eyebrow), h('h2', null, title));
+const PAINT = ['c-blue', 'c-amber', 'c-pink', 'c-ink'];
+const pageHead = (title, note) => h('header', { class: 'page-head' }, h('h1', null, title), h('p', null, note),
+  h('div', { class: 'select', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), h('i')),
+  h('div', { class: 'cursor', 'aria-hidden': 'true' }, h('span', null, (data.profile.full_name || 'Irfan').split(' ')[0])));
+const block = (title, ...kids) => h('section', { class: 'section' }, h('div', { class: 'block-head reveal' }, h('h2', null, title)), ...kids);
+const ctaBlock = title => h('section', { class: 'cta reveal' }, h('h2', null, title),
+  h('div', { class: 'row' }, waButton('Chat WhatsApp') || h('a', { class: 'btn', href: '#/contact' }, icon('message-circle'), 'Hubungi saya')));
 const metaLine = (ic, text) => text ? h('span', null, icon(ic), text) : null;
 
 function smartImg(src, alt, eager) {
@@ -496,15 +543,18 @@ function waLink() {
 const waButton = (label, cls = 'btn') => waLink() ? h('a', { class: cls, href: waLink(), target: '_blank', rel: 'noopener noreferrer' }, icon('message-circle'), label) : null;
 const cvButton = () => data.profile.full_name ? h('button', { class: 'btn primary', type: 'button', onclick: downloadCV }, icon('file-down'), 'Download CV') : null;
 
-function expCard(x) {
-  return card(h('h3', null, x.position || x.company),
+function expCard(x, i) {
+  return h('article', { class: 'card reveal ' + PAINT[i % PAINT.length] },
+    period(x) && h('span', { class: 'when' }, period(x)),
+    h('h3', null, x.position || x.company),
     x.position && h('p', null, h('strong', null, x.company)),
-    h('div', { class: 'meta' }, metaLine('calendar', period(x)), metaLine('map-pin', x.location)),
+    h('div', { class: 'meta' }, metaLine('map-pin', x.location)),
     x.description && h('p', { class: 'pre muted' }, x.description));
 }
-function eduCard(e) {
-  return card(h('h3', null, e.institution), e.degree && h('p', null, e.degree),
-    h('div', { class: 'meta' }, metaLine('calendar', years(e))),
+function eduCard(e, i) {
+  return h('article', { class: 'card reveal ' + PAINT[(i + 1) % PAINT.length] },
+    years(e) && h('span', { class: 'when' }, years(e)),
+    h('h3', null, e.institution), e.degree && h('p', null, e.degree),
     e.description && h('p', { class: 'pre muted' }, e.description));
 }
 function skillGroups() {
@@ -562,31 +612,31 @@ const views = {
           box('blue', '#/about', 'user', p.bio || 'Tentang saya', 'Selengkapnya tentang saya'),
           job && box('glass', '#/experience', 'briefcase', job.position || job.company, job.position ? job.company : job.location),
           edu && box('amber', '#/education', 'graduation-cap', edu.degree || edu.institution, [edu.degree && edu.institution, years(edu)].filter(Boolean).join(', ')))),
-      h('section', { class: 'cta reveal' }, h('h2', null, 'Punya ide yang perlu divisualkan?'),
-        h('div', { class: 'row' }, waButton('Chat WhatsApp') || h('a', { class: 'btn', href: '#/contact' }, icon('message-circle'), 'Hubungi saya')))
+      ctaBlock('Punya ide yang perlu divisualkan?')
     ];
   },
   about() {
     const p = data.profile;
     const blocks = [['Tentang saya', p.bio, 'user'], ['Latar belakang', p.background, 'graduation-cap'], ['Ketertarikan profesional', p.interests, 'sparkles'], ['Perjalanan karier', p.career_summary, 'route']].filter(b => b[1]);
+    const formal = data.education.filter(e => e.kind !== 'course'), courses = data.education.filter(e => e.kind === 'course');
     return [
-      heading('Perkenalan', 'About'),
-      blocks.length ? h('div', { class: 'grid' }, blocks.map(([t, v, ic]) => card(h('h3', { class: 'row' }, icon(ic), t), h('p', { class: 'pre muted', style: 'margin-top:8px' }, v)))) : empty('user', 'Perkenalan belum tersedia.'),
-      h('section', { class: 'section', id: 'education' }, heading('Riwayat', 'Pendidikan'),
-        data.education.filter(e => e.kind !== 'course').length ? h('div', { class: 'timeline' }, data.education.filter(e => e.kind !== 'course').map(eduCard)) : empty('graduation-cap', 'Belum ada data pendidikan.'),
-        data.education.some(e => e.kind === 'course') && h('div', { class: 'section' }, heading('Pengembangan diri', 'Kelas & Pelatihan'), h('div', { class: 'grid' }, data.education.filter(e => e.kind === 'course').map(eduCard)))),
-      h('section', { class: 'section', id: 'skills' }, heading('Kemampuan', 'Skills'),
-        data.skills.length ? h('div', { class: 'grid' }, skillGroups().map(([cat, list]) => card(h('h3', null, cat),
-          h('div', { class: 'chips' }, list.map(s => h('span', { class: 'chip', title: s.description || null }, s.name))),
-          list.filter(s => s.description).map(s => h('p', { class: 'hint' }, `${s.name}: ${s.description}`))))) : empty('wrench', 'Belum ada data kemampuan.'))
+      pageHead('About', 'Kenalan lebih dekat'),
+      blocks.length ? h('div', { class: 'about-grid' }, blocks.map(([t, v, ic], i) => h('article', { class: 'card paint reveal ' + PAINT[i % PAINT.length] }, icon(ic), h('h3', null, t), h('p', { class: 'pre muted', style: 'margin-top:8px' }, v)))) : empty('user', 'Perkenalan belum tersedia.'),
+      h('div', { id: 'education' }, block('Pendidikan', formal.length ? h('div', { class: 'timeline color' }, formal.map(eduCard)) : empty('graduation-cap', 'Belum ada data pendidikan.'))),
+      courses.length > 0 && block('Kelas & pelatihan', h('div', { class: 'grid' }, courses.map((e, i) => eduCard(e, i + 1)))),
+      h('div', { id: 'skills' }, block('Skills', data.skills.length ? h('div', { class: 'grid' }, skillGroups().map(([cat, list], i) => h('article', { class: 'card paint reveal ' + PAINT[(i + 2) % PAINT.length] }, h('h3', null, cat),
+        h('div', { class: 'chips' }, list.map(s => h('span', { class: 'chip', title: s.description || null }, s.name))),
+        list.filter(s => s.description).map(s => h('p', { class: 'hint' }, `${s.name}: ${s.description}`))))) : empty('wrench', 'Belum ada data kemampuan.'))),
+      ctaBlock('Tertarik bekerja bareng?')
     ];
   },
   experience() {
     const work = data.experiences.filter(x => x.kind !== 'organization'), org = data.experiences.filter(x => x.kind === 'organization');
     return [
-      heading('Perjalanan', 'Experience'),
-      work.length ? h('div', { class: 'timeline' }, work.map(expCard)) : empty('briefcase', 'Belum ada pengalaman kerja.'),
-      org.length > 0 && h('section', { class: 'section' }, heading('Organisasi', 'Pengalaman Organisasi'), h('div', { class: 'timeline' }, org.map(expCard)))
+      pageHead('Experience', 'Jejak perjalanan'),
+      work.length ? h('div', { class: 'timeline color' }, work.map(expCard)) : empty('briefcase', 'Belum ada pengalaman kerja.'),
+      org.length > 0 && block('Organisasi', h('div', { class: 'timeline color' }, org.map((x, i) => expCard(x, i + 2)))),
+      ctaBlock('Butuh orang seperti saya di tim?')
     ];
   },
   portfolio() {
@@ -599,29 +649,31 @@ const views = {
         smartImg(safeUrl(p.image_url), p.title),
         h('span', { class: 'cap' }, h('b', null, p.title), h('small', null, [p.category, p.project_year].filter(Boolean).join(' · '))))));
     };
-    const chips = cats.length > 1 ? h('div', { class: 'chips' }, ['', ...cats].map(c => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(!c), onclick: e => {
+    const chips = cats.length > 1 ? h('div', { class: 'chips filters' }, ['', ...cats].map(c => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(!c), onclick: e => {
       chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); draw(c); observeReveal();
     } }, c || 'Semua'))) : null;
     draw('');
     const ext = safeUrl(data.settings.external_portfolio_url || '');
     return [
-      heading('Karya', 'Portfolio'), chips,
-      list.length ? gallery : empty('image', 'Belum ada karya yang dipublikasikan.'),
-      ext && h('p', { class: 'row section', style: 'justify-content:center' }, h('a', { class: 'btn', href: ext, target: '_blank', rel: 'noopener noreferrer' }, icon('external-link'), 'Lihat referensi karya lainnya'))
+      pageHead('Portfolio', 'Karya pilihan'), chips,
+      list.length ? gallery : h('div', { class: 'soon reveal' }, h('div', { class: 'layer a' }), h('div', { class: 'layer b' }), h('div', { class: 'face c-blue' }, icon('image-plus'), 'Belum ada karya yang dipublikasikan.')),
+      ext && h('p', { class: 'row section', style: 'justify-content:center' }, h('a', { class: 'btn', href: ext, target: '_blank', rel: 'noopener noreferrer' }, icon('external-link'), 'Lihat referensi karya lainnya')),
+      ctaBlock('Mau dibuatkan desain seperti ini?')
     ];
   },
   contact() {
     const s = data.settings, email = /^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(s.contact_email || '') ? s.contact_email : '', ig = safeUrl(s.instagram_url || '');
-    const any = waLink() || email || ig;
+    const channel = (cls, href, ic, title, note, external) => h('a', { class: 'tilebox reveal ' + cls, href, target: external ? '_blank' : null, rel: external ? 'noopener noreferrer' : null }, icon(ic), h('span', null, h('b', null, title), h('small', null, note)));
+    const items = [
+      waLink() && channel('green', waLink(), 'message-circle', 'WhatsApp', 'Chat langsung', true),
+      email && channel('c-blue', 'mailto:' + email, 'mail', 'Email', email),
+      ig && channel('c-pink', ig, 'instagram', 'Instagram', 'Lihat keseharian dan karya', true)
+    ].filter(Boolean);
     return [
-      heading('Mari terhubung', 'Contact'),
-      any ? h('div', { class: 'card glass reveal', style: 'max-width:620px' },
-        h('p', { class: 'muted' }, 'Butuh desain atau ingin membahas peluang kerja? Silakan hubungi saya.'),
-        h('div', { class: 'row', style: 'margin-top:18px' }, waButton('Chat WhatsApp', 'btn primary'),
-          email && h('a', { class: 'btn', href: 'mailto:' + email }, icon('mail'), 'Email'),
-          ig && h('a', { class: 'btn', href: ig, target: '_blank', rel: 'noopener noreferrer' }, icon('instagram'), 'Instagram')),
-        data.profile.location && h('div', { class: 'meta', style: 'margin-top:16px' }, metaLine('map-pin', data.profile.location)))
-        : empty('message-circle', 'Informasi kontak belum tersedia.')
+      pageHead('Contact', 'Mari terhubung'),
+      h('p', { class: 'lead muted reveal', style: 'margin:0 0 22px' }, 'Butuh desain atau ingin membahas peluang kerja? Silakan hubungi saya.'),
+      items.length ? h('div', { class: 'channels' }, items) : empty('message-circle', 'Informasi kontak belum tersedia.'),
+      data.profile.location && h('div', { class: 'meta reveal', style: 'margin-top:20px' }, metaLine('map-pin', data.profile.location))
     ];
   }
 };

@@ -1,5 +1,5 @@
 // Naikkan VERSION setiap kali file website diubah.
-const VERSION = 'ik-v4';
+const VERSION = 'ik-v5';
 const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 const LIBS = [
   'https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js',
