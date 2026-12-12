@@ -168,12 +168,82 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--acce
 .hint{font-size:.8rem;color:var(--muted);margin-top:4px}
 form{display:grid;gap:14px}
 .preview{max-height:220px;border-radius:16px;margin-top:10px;object-fit:contain}
-.admin-nav{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin}
-.admin-nav a{white-space:nowrap}
-.item{display:flex;gap:12px;align-items:center;padding:14px;border-radius:20px;flex-wrap:wrap}
+.item{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:20px;flex-wrap:wrap}
 .item .grow{flex:1 1 180px;min-width:0}
-.item img{width:56px;height:70px;object-fit:cover;border-radius:12px}
-.login{max-width:420px;margin:6vh auto;padding:28px}
+.item>img,.item .tile{width:56px;height:56px;border-radius:14px;flex:none}
+.item>img{object-fit:cover;height:70px}
+.tile{display:grid;place-items:center;background:color-mix(in srgb,var(--tone,var(--accent)) 15%,transparent);color:var(--tone,var(--accent))}
+.tile svg{width:22px;height:22px}
+.status{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:.75rem;font-weight:700;margin-right:8px;--c:#8a6300;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.status.on{--c:#14733c}
+:root[data-theme=dark] .status{--c:#f2c266}
+:root[data-theme=dark] .status.on{--c:#6fdc9a}
+.login{max-width:420px;margin:4vh auto;padding:30px}
+.login .tile{width:58px;height:58px;border-radius:18px;background:var(--ink);color:#fff}
+
+/* Kerangka admin */
+.admin main{max-width:1280px;padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+:root{--ink:linear-gradient(155deg,#101a35,#1b2f66 60%,#2b3f8f)}
+.shell{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.side{min-width:0;border-radius:24px;background:var(--ink);color:#fff;padding:10px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.1)}
+.brand{display:none}
+.side nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.side nav a,.side .out{display:flex;align-items:center;gap:11px;white-space:nowrap;min-height:44px;padding:0 14px;border-radius:14px;color:rgba(255,255,255,.74);text-decoration:none;font-weight:600;font-size:.9rem;border:0;background:none;cursor:pointer;transition:background .2s,color .2s}
+.side nav a:hover,.side .out:hover{background:rgba(255,255,255,.09);color:#fff}
+.side nav a[aria-current=page]{background:#fff;color:#16265a}
+.side .foot{display:flex;gap:4px;border-top:1px solid rgba(255,255,255,.12);margin-top:8px;padding-top:8px}
+.content{min-width:0}
+.head{margin:4px 0 18px}
+.head h2{margin:0;font-size:clamp(1.6rem,3.4vw,2.1rem)}
+.head p{color:var(--muted);font-size:.94rem}
+.panel{padding:22px;border-radius:24px}
+.panel h3{margin-bottom:14px}
+
+/* Ringkasan */
+.dash{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.banner{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between;padding:26px;border-radius:28px;color:#fff;background:radial-gradient(120% 140% at 100% 0,rgba(127,176,255,.5),transparent 55%),var(--ink);box-shadow:var(--shadow)}
+.banner h3{font-size:clamp(1.4rem,3.4vw,2rem)}
+.banner p{color:rgba(255,255,255,.78);max-width:46ch;margin-top:6px}
+.banner .btn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.22);color:#fff;box-shadow:none}
+.banner .btn.solid{background:#fff;color:#16265a}
+.banner .row{margin-top:18px}
+.ring{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(#9ec5ff calc(var(--v)*1%),rgba(255,255,255,.16) 0)}
+.ring>div{width:102px;height:102px;border-radius:50%;background:#17264f;display:grid;place-content:center;text-align:center;line-height:1.2}
+.ring b{font-size:1.7rem}.ring small{font-size:.72rem;opacity:.75}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat{padding:18px;border-radius:22px;text-decoration:none;color:var(--text);transition:transform .25s var(--ios)}
+.stat:hover{transform:translateY(-3px)}
+.stat .tile{width:42px;height:42px;border-radius:13px;margin-bottom:12px}
+.stat b{display:block;font-size:2rem;line-height:1.1;letter-spacing:-.03em}
+.stat small{color:var(--muted);display:block}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;width:var(--v);background:var(--tone,var(--accent));border-radius:9px}
+.todo{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--text);font-weight:600;font-size:.93rem}
+.todo .tile{width:34px;height:34px;border-radius:11px}
+.todo span:last-child{margin-left:auto;color:var(--muted)}
+.recent{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.recent img{aspect-ratio:4/5;object-fit:cover;border-radius:14px;width:100%}
+
+/* Form admin */
+.form-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.form-grid>*{min-width:0}
+
+@media (min-width:640px){
+  .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form-grid>.wide,.form-grid>.btn,.form-grid>h3{grid-column:1/-1}
+  .form-grid>.btn{justify-self:start}
+}
+@media (min-width:940px){
+  .shell{grid-template-columns:236px minmax(0,1fr);gap:28px;align-items:start}
+  .side{position:sticky;top:20px;padding:16px 12px;min-height:calc(100vh - 110px);display:flex;flex-direction:column}
+  .brand{display:flex;align-items:center;gap:11px;padding:2px 6px 18px}
+  .brand b{display:block;line-height:1.2}.brand small{opacity:.65}
+  .brand .mark{width:40px;height:40px;border-radius:13px;background:#fff;color:#16265a;display:grid;place-items:center;font-weight:800}
+  .side nav{flex-direction:column}
+  .side .foot{flex-direction:column;margin-top:auto}
+  .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .dash .two{display:grid;gap:16px;grid-template-columns:1.2fr 1fr;align-items:start}
+}
 
 #cv{display:none}
 
@@ -588,6 +658,7 @@ let lastRoute = '';
 function render() {
   const [route, sub] = parseRoute();
   document.querySelectorAll('.overlay').forEach(o => o.close?.());
+  document.body.classList.toggle('admin', route === 'admin');
   if (route === 'admin') { $('#dock').hidden = true; lastRoute = route; return renderAdmin(sub); }
   $('#dock').hidden = false;
   const anchor = route === 'education' || route === 'skills' ? route : '';
@@ -620,6 +691,18 @@ window.addEventListener('hashchange', () => {
 const SECTIONS = [['overview', 'Overview'], ['profil', 'Profil'], ['tentang', 'Tentang Saya'], ['pengalaman', 'Pengalaman Kerja'], ['pendidikan', 'Pendidikan'], ['skills', 'Skills'], ['portfolio', 'Portfolio'], ['kontak', 'Kontak'], ['pengaturan', 'Pengaturan']];
 const F = (name, label, type = 'text', extra = {}) => ({ name, label, type, ...extra });
 const PUB = F('is_published', 'Tampilkan di website', 'checkbox');
+const META = {
+  overview: ['layout-dashboard', 'Ringkasan kondisi websitemu', '#1f62d6'],
+  profil: ['circle-user-round', 'Foto, nama, dan status yang tampil di halaman depan', '#1f62d6'],
+  tentang: ['book-open', 'Cerita tentang dirimu', '#7a4fd6'],
+  pengalaman: ['briefcase', 'Riwayat kerja dan organisasi', '#c26a12'],
+  pendidikan: ['graduation-cap', 'Sekolah, pesantren, dan kelas', '#0f8a7e'],
+  skills: ['wrench', 'Kemampuan per kategori', '#7a4fd6'],
+  portfolio: ['images', 'Karya yang dilihat klien', '#c2337a'],
+  kontak: ['message-circle', 'Cara orang menghubungimu', '#14844a'],
+  pengaturan: ['settings', 'Pengaturan CV dan penyimpanan', '#56627a']
+};
+const tile = key => h('span', { class: 'tile', style: '--tone:' + META[key][2] }, icon(META[key][0]));
 const TABLES = {
   pengalaman: { table: 'experiences', one: 'pengalaman', title: r => [r.position, r.company].filter(Boolean).join(' — '), sub: r => [r.kind === 'organization' ? 'Organisasi' : 'Kerja', period(r)].filter(Boolean).join(' · '), fields: [
     F('kind', 'Jenis', 'select', { options: [['work', 'Pengalaman kerja'], ['organization', 'Organisasi']] }),
@@ -691,7 +774,7 @@ function imageField(current) {
   const urlInput = h('input', { type: 'url', id: 'f_url', placeholder: 'https://...', onchange: e => { file = null; fileInput.value = ''; removed = false; show(safeUrl(e.target.value.trim()) || current.url); } });
   show(current.url);
   return {
-    node: h('div', null, h('label', { for: 'f_file' }, 'Upload dari galeri'), fileInput,
+    node: h('div', { class: 'wide' }, h('label', { for: 'f_file' }, 'Upload dari galeri'), fileInput,
       h('label', { for: 'f_url', style: 'margin-top:12px' }, 'atau URL gambar langsung'), urlInput,
       h('p', { class: 'hint' }, 'Upload lebih disarankan: URL luar bisa rusak sewaktu-waktu. Tautan halaman (pin.it, Google Drive) bukan URL gambar.'),
       preview, h('button', { class: 'btn sm danger', type: 'button', style: 'margin-top:8px', onclick: () => { file = null; removed = true; fileInput.value = ''; urlInput.value = ''; show(''); } }, 'Hapus gambar')),
@@ -720,7 +803,7 @@ function control(f, value) {
     if (f.list) listEl = h('datalist', { id: id + '_l' }, f.list.map(v => h('option', { value: v })));
     input = h('input', { type: f.type, id, name: f.name, value: value ?? '', required: f.required, maxlength: 300, list: listEl && id + '_l', min: f.type === 'number' ? 1950 : null, max: f.type === 'number' ? 2100 : null, inputmode: f.inputmode });
   }
-  return h('div', null, h('label', { for: id }, f.label), input, listEl, f.hint && h('p', { class: 'hint' }, f.hint));
+  return h('div', { class: f.type === 'textarea' ? 'wide' : null }, h('label', { for: id }, f.label), input, listEl, f.hint && h('p', { class: 'hint' }, f.hint));
 }
 function readForm(form, fields) {
   const out = {};
@@ -746,7 +829,7 @@ function must(res, needRow = true) {
   return res.data;
 }
 async function busy(btn, fn) {
-  const label = [...btn.childNodes]; btn.disabled = true; btn.textContent = 'Memproses…';
+  const label = [...btn.childNodes]; btn.disabled = true; btn.textContent = btn.classList.contains('icon') ? '…' : 'Memproses…';
   try { await fn(); } catch (e) { toast(e.message || 'Terjadi kesalahan.', true); }
   finally { btn.disabled = false; btn.replaceChildren(...label); }
 }
@@ -800,15 +883,16 @@ async function listPage(cfg, box, alive) {
     const shown = rows.filter(r => (cfg.title(r) + ' ' + cfg.sub(r)).toLowerCase().includes(t));
     list.replaceChildren(...(shown.length ? shown.map(r => {
       const i = rows.indexOf(r);
+      const key = Object.keys(TABLES).find(k => TABLES[k] === cfg);
       return h('div', { class: 'item glass' },
-        cfg.thumb && h('img', { src: safeUrl(cfg.thumb(r)), alt: '', loading: 'lazy' }),
-        h('div', { class: 'grow' }, h('strong', null, cfg.title(r)), h('p', { class: 'hint' }, [r.is_published ? 'Tayang' : 'Draf', cfg.sub(r)].filter(Boolean).join(' · '))),
+        cfg.thumb ? h('img', { src: safeUrl(cfg.thumb(r)), alt: '', loading: 'lazy' }) : tile(key),
+        h('div', { class: 'grow' }, h('strong', null, cfg.title(r)), h('p', { class: 'hint' }, h('span', { class: 'status' + (r.is_published ? ' on' : '') }, r.is_published ? 'Tayang' : 'Draf'), cfg.sub(r))),
         h('div', { class: 'row' },
-          h('button', { class: 'btn sm icon', type: 'button', 'aria-label': 'Naikkan', disabled: !!t || i === 0, onclick: e => move(e.currentTarget, i, -1) }, '↑'),
-          h('button', { class: 'btn sm icon', type: 'button', 'aria-label': 'Turunkan', disabled: !!t || i === rows.length - 1, onclick: e => move(e.currentTarget, i, 1) }, '↓'),
-          h('button', { class: 'btn sm', type: 'button', onclick: e => busy(e.currentTarget, async () => { must(await sb.from(cfg.table).update({ is_published: !r.is_published }).eq('id', r.id).select()); toast(r.is_published ? 'Disembunyikan dari website.' : 'Dipublikasikan.'); reload(); }) }, r.is_published ? 'Sembunyikan' : 'Publikasikan'),
-          h('button', { class: 'btn sm', type: 'button', onclick: () => editModal(cfg, r, rows, reload) }, 'Ubah'),
-          h('button', { class: 'btn sm danger', type: 'button', onclick: async e => {
+          h('button', { class: 'btn sm icon', type: 'button', 'aria-label': 'Naikkan', title: 'Naikkan', disabled: !!t || i === 0, onclick: e => move(e.currentTarget, i, -1) }, icon('arrow-up')),
+          h('button', { class: 'btn sm icon', type: 'button', 'aria-label': 'Turunkan', title: 'Turunkan', disabled: !!t || i === rows.length - 1, onclick: e => move(e.currentTarget, i, 1) }, icon('arrow-down')),
+          h('button', { class: 'btn sm icon', type: 'button', 'aria-label': r.is_published ? 'Sembunyikan' : 'Publikasikan', title: r.is_published ? 'Sembunyikan' : 'Publikasikan', onclick: e => busy(e.currentTarget, async () => { must(await sb.from(cfg.table).update({ is_published: !r.is_published }).eq('id', r.id).select()); toast(r.is_published ? 'Disembunyikan dari website.' : 'Dipublikasikan.'); reload(); }) }, icon(r.is_published ? 'eye' : 'eye-off')),
+          h('button', { class: 'btn sm icon', type: 'button', 'aria-label': 'Ubah', title: 'Ubah', onclick: () => editModal(cfg, r, rows, reload) }, icon('pencil')),
+          h('button', { class: 'btn sm icon danger', type: 'button', 'aria-label': 'Hapus', title: 'Hapus', onclick: async e => {
             const btn = e.currentTarget;
             if (!await confirmBox('Hapus data?', `"${cfg.title(r)}" akan dihapus permanen.`)) return;
             busy(btn, async () => {
@@ -816,7 +900,7 @@ async function listPage(cfg, box, alive) {
               if (cfg.image) await removeFile(r[cfg.image.path]);
               toast('Data berhasil dihapus.'); reload();
             });
-          } }, 'Hapus')));
+          } }, icon('trash-2'))));
     }) : [empty('inbox', t ? 'Tidak ditemukan.' : 'Belum ada data.')]));
     list.querySelectorAll('.reveal').forEach(x => x.classList.add('in'));
     icons();
@@ -836,25 +920,50 @@ const saveSettings = async obj => must(await sb.from('site_settings').upsert(Obj
 
 function singleForm(box, fields, values, onSave, extra) {
   const save = h('button', { class: 'btn primary', type: 'submit' }, 'Simpan perubahan');
-  const form = h('form', { class: 'card glass', novalidate: true, onsubmit: e => { e.preventDefault(); busy(save, async () => { await onSave(readForm(form, fields)); toast('Data berhasil disimpan.'); }); } },
+  const form = h('form', { class: 'panel glass form-grid', novalidate: true, onsubmit: e => { e.preventDefault(); busy(save, async () => { await onSave(readForm(form, fields)); toast('Data berhasil disimpan.'); }); } },
     fields.map(f => control(f, values[f.name])), extra, save);
   box.append(form);
 }
 
 const adminPages = {
   async overview(box, alive) {
-    const names = ['experiences', 'education', 'skills', 'projects'];
-    const [p, s, ...res] = await Promise.all([getProfile(), getSettings(), ...names.map(t => sb.from(t).select('is_published'))]);
+    const [p = {}, s, ...res] = await Promise.all([getProfile(), getSettings(),
+      sb.from('experiences').select('is_published'), sb.from('education').select('is_published'),
+      sb.from('skills').select('is_published'), sb.from('projects').select('title,image_url,is_published,created_at')]);
     if (!alive()) return;
     const counts = res.map(r => must(r, false));
-    const todo = [
-      !p?.profile_image && ['Unggah foto profil', 'profil'], !p?.whatsapp_number && ['Isi nomor WhatsApp', 'kontak'],
-      !p?.availability_status && ['Atur status ketersediaan kerja', 'profil'], !counts[3].some(x => x.is_published) && ['Tambahkan karya portfolio', 'portfolio'],
-      !p?.interests && ['Isi ketertarikan profesional', 'tentang'], !s.contact_email && ['Isi email kontak (opsional)', 'kontak']
-    ].filter(Boolean);
-    box.append(h('div', { class: 'grid' }, ['Pengalaman', 'Pendidikan', 'Skills', 'Portfolio'].map((n, i) => h('div', { class: 'card glass' }, h('h3', null, n), h('p', { class: 'muted' }, `${counts[i].filter(x => x.is_published).length} tayang, ${counts[i].filter(x => !x.is_published).length} draf`)))),
-      h('div', { class: 'card glass', style: 'margin-top:16px' }, h('h3', null, todo.length ? 'Yang perlu dilengkapi' : 'Data utama sudah lengkap'),
-        h('div', { class: 'row', style: 'margin-top:12px' }, todo.map(([t, to]) => h('a', { class: 'btn sm', href: '#/admin/' + to }, t)))));
+    const live = counts.map(c => c.filter(x => x.is_published).length);
+    // Kelengkapan dihitung dari data yang benar-benar ada di database.
+    const checks = [
+      [p.profile_image, 'Unggah foto profil', 'profil'], [p.headline, 'Tulis deskripsi singkat', 'profil'], [p.location, 'Isi lokasi', 'profil'],
+      [p.availability_status, 'Atur status ketersediaan', 'profil'], [p.bio, 'Tulis deskripsi diri', 'tentang'], [p.background, 'Isi latar belakang', 'tentang'],
+      [p.interests, 'Isi ketertarikan profesional', 'tentang'], [p.career_summary, 'Ringkas perjalanan karier', 'tentang'],
+      [p.whatsapp_number, 'Isi nomor WhatsApp', 'kontak'], [s.contact_email, 'Isi email kontak', 'kontak'],
+      [live[0], 'Publikasikan pengalaman', 'pengalaman'], [live[1], 'Publikasikan pendidikan', 'pendidikan'],
+      [live[2], 'Publikasikan skill', 'skills'], [live[3], 'Publikasikan karya portfolio', 'portfolio']
+    ];
+    const todo = checks.filter(c => !c[0]);
+    const score = Math.round((checks.length - todo.length) / checks.length * 100);
+    const hour = new Date().getHours();
+    const greet = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 19 ? 'Selamat sore' : 'Selamat malam';
+    const recent = counts[3].filter(x => safeUrl(x.image_url)).sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || ''))).slice(0, 3);
+    box.append(h('div', { class: 'dash' },
+      h('section', { class: 'banner' },
+        h('div', null, h('h3', null, `${greet}, ${(p.full_name || 'Admin').split(' ')[0]}`),
+          h('p', null, todo.length ? `Tinggal ${todo.length} hal lagi supaya websitemu lengkap di mata HRD dan klien.` : 'Semua data utama sudah terisi. Tambahkan karya baru kapan saja.'),
+          h('div', { class: 'row' }, h('a', { class: 'btn sm solid', href: '#/admin/portfolio' }, icon('plus'), 'Kelola karya'), h('a', { class: 'btn sm', href: '#/home' }, icon('external-link'), 'Lihat website'))),
+        h('div', { class: 'ring', style: `--v:${score}`, role: 'img', 'aria-label': `Kelengkapan ${score} persen` }, h('div', null, h('b', null, score + '%'), h('small', null, 'lengkap')))),
+      h('div', { class: 'stats' }, [['pengalaman', 'Pengalaman'], ['pendidikan', 'Pendidikan'], ['skills', 'Skills'], ['portfolio', 'Karya']].map(([key, name], i) => {
+        const total = counts[i].length;
+        return h('a', { class: 'stat glass', href: '#/admin/' + key, style: '--tone:' + META[key][2] }, tile(key), h('b', null, String(total)), h('strong', null, name),
+          h('div', { class: 'bar', style: `--v:${total ? live[i] / total * 100 : 0}%` }, h('i')), h('small', null, `${live[i]} tayang, ${total - live[i]} draf`));
+      })),
+      h('div', { class: 'two dash' },
+        h('section', { class: 'panel glass' }, h('h3', null, todo.length ? 'Yang perlu dilengkapi' : 'Sudah lengkap'),
+          todo.length ? todo.slice(0, 6).map(([, text, key]) => h('a', { class: 'todo', href: '#/admin/' + key }, tile(key), text, h('span', null, '›'))) : h('p', { class: 'muted' }, 'Tidak ada yang tertinggal.')),
+        h('section', { class: 'panel glass' }, h('h3', null, 'Karya terbaru'),
+          recent.length ? h('div', { class: 'recent' }, recent.map(x => smartImg(safeUrl(x.image_url), x.title)))
+            : h('div', { class: 'empty' }, icon('image-plus'), h('p', null, 'Belum ada karya.'), h('a', { class: 'btn sm', href: '#/admin/portfolio', style: 'margin-top:12px' }, 'Unggah karya pertama'))))));
   },
   async profil(box, alive) {
     const p = await getProfile() || {};
@@ -864,7 +973,7 @@ const adminPages = {
       F('availability_status', 'Status ketersediaan', 'select', { options: [['', 'Jangan tampilkan'], ['available', 'Tersedia untuk bekerja'], ['limited', 'Ketersediaan terbatas'], ['unavailable', 'Sedang tidak tersedia']] })];
     let current = p;
     const save = h('button', { class: 'btn primary', type: 'submit' }, 'Simpan perubahan');
-    const form = h('form', { class: 'card glass', novalidate: true, onsubmit: e => { e.preventDefault(); busy(save, async () => {
+    const form = h('form', { class: 'panel glass form-grid', novalidate: true, onsubmit: e => { e.preventDefault(); busy(save, async () => {
       const payload = readForm(form, fields);
       const r = await img.resolve();
       payload.profile_image = r.url; payload.profile_image_path = r.path;
@@ -948,10 +1057,11 @@ function loginView(message) {
       await renderAdmin(parseRoute()[1]);
     });
   } },
-    h('h2', null, 'Admin'), h('div', null, h('label', { for: 'email' }, 'Email'), h('input', { type: 'email', id: 'email', name: 'email', autocomplete: 'username', required: true })),
+    h('span', { class: 'tile' }, icon('lock-keyhole')), h('div', null, h('h2', { style: 'margin:0' }, 'Ruang admin'), h('p', { class: 'muted' }, 'Masuk untuk mengelola websitemu.')), h('div', null, h('label', { for: 'email' }, 'Email'), h('input', { type: 'email', id: 'email', name: 'email', autocomplete: 'username', required: true })),
     h('div', null, h('label', { for: 'password' }, 'Password'), h('input', { type: 'password', id: 'password', name: 'password', autocomplete: 'current-password', required: true })),
     error, submit, h('a', { href: '#/home' }, 'Kembali ke website'));
   app.replaceChildren(h('div', { class: 'view login glass' }, form));
+  icons();
 }
 function sessionExpired() {
   if (parseRoute()[0] !== 'admin') return;
@@ -979,13 +1089,19 @@ async function renderAdmin(sub) {
   }
   const key = SECTIONS.some(s => s[0] === sub) ? sub : 'overview';
   const box = h('div');
-  const nav = h('nav', { class: 'admin-nav', 'aria-label': 'Menu admin' }, SECTIONS.map(([id, label]) => h('a', { class: 'btn sm' + (id === key ? ' primary' : ''), href: '#/admin/' + id }, label)));
-  app.replaceChildren(h('div', { class: 'view' },
-    h('div', { class: 'row', style: 'justify-content:space-between;margin-bottom:12px' }, h('h2', { style: 'margin:0' }, SECTIONS.find(s => s[0] === key)[1]),
-      h('div', { class: 'row' }, h('a', { class: 'btn sm', href: '#/home' }, 'Lihat website'),
-        h('button', { class: 'btn sm danger', type: 'button', onclick: e => busy(e.currentTarget, async () => { await sb.auth.signOut({ scope: 'local' }); adminOk = false; toast('Anda sudah logout.'); loginView(); }) }, icon('log-out'), 'Logout'))),
-    nav, box));
-  nav.querySelector('.primary')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  const nav = h('nav', { 'aria-label': 'Menu admin' }, SECTIONS.map(([id, label]) => h('a', { href: '#/admin/' + id, 'aria-current': id === key ? 'page' : null }, icon(META[id][0]), id === 'overview' ? 'Ringkasan' : label)));
+  const title = key === 'overview' ? 'Ringkasan' : SECTIONS.find(s => s[0] === key)[1];
+  const today = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  app.replaceChildren(h('div', { class: 'shell' },
+    h('aside', { class: 'side' },
+      h('div', { class: 'brand' }, h('span', { class: 'mark' }, 'IK'), h('span', null, h('b', null, 'Irfan Kusnadi'), h('small', null, 'Panel admin'))),
+      nav,
+      h('div', { class: 'foot' }, h('a', { class: 'out', href: '#/home' }, icon('external-link'), 'Lihat website'),
+        h('button', { class: 'out', type: 'button', onclick: e => busy(e.currentTarget, async () => { await sb.auth.signOut({ scope: 'local' }); adminOk = false; toast('Anda sudah logout.'); loginView(); }) }, icon('log-out'), 'Logout'))),
+    h('section', { class: 'content' }, h('header', { class: 'head' }, h('h2', null, title), h('p', null, key === 'overview' ? today : META[key][1])), box)));
+  const active = nav.querySelector('[aria-current]');
+  nav.scrollLeft = active.offsetLeft - nav.offsetLeft - 40;
+  scrollTo(0, 0);
   const loader = h('div', { class: 'skel', style: 'height:180px' }); box.append(loader);
   try {
     const content = h('div');
