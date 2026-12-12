@@ -90,16 +90,60 @@ main{max-width:1080px;margin:0 auto;padding:calc(76px + env(safe-area-inset-top)
 .btn.sm.icon{width:40px;padding:0}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 
-/* Hero */
-.hero{display:grid;gap:30px;align-items:center;justify-items:center;text-align:center;min-height:calc(100vh - 220px);min-height:calc(100svh - 220px)}
-.hero .row{justify-content:center;margin-top:24px}
-.frame{width:min(76vw,370px);aspect-ratio:4/5;padding:12px;border-radius:44px;animation:float 8s ease-in-out infinite}
-.frame-in{width:100%;height:100%;border-radius:34px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(150deg,var(--b1),var(--b2));transform:translate(var(--px,0),var(--py,0));transition:transform .3s var(--ease)}
+/* Beranda */
+:root{--c1:#2457e6;--c2:#e0367f;--c3:#ffb320}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "art" "info";gap:26px;text-align:center;justify-items:center;padding-top:4px}
+.hero-title{grid-area:title;min-width:0}.visual{grid-area:art}.hero-info{grid-area:info}
+.hero h1{font-size:clamp(3.6rem,19vw,7.6rem);line-height:.9;letter-spacing:-.055em;font-weight:850}
+.hero h1 span{display:block}
+.profession{display:inline-block;margin-top:16px;padding:7px 18px;border-radius:999px;background:var(--text);color:var(--bg1);font-weight:700;font-size:clamp(.95rem,2.6vw,1.15rem);transform:rotate(-2deg)}
+.hero .row{justify-content:center;margin-top:22px}
+.lead{font-size:clamp(1.05rem,2.4vw,1.3rem);max-width:34ch;margin:0 auto}
+.hero-info .meta{justify-content:center}
+@media (min-width:880px){.hero-info .meta{justify-content:flex-start}}
+/* kanvas desain: lapisan warna, kotak seleksi, kursor, stiker */
+.visual{position:relative;width:min(68vw,340px);aspect-ratio:4/5;margin:14px 0 10px}
+.layer{position:absolute;inset:0;border-radius:36px;transition:transform .7s var(--ios)}
+.layer.a{background:var(--c3);transform:rotate(-9deg)}
+.layer.b{background:var(--c2);transform:rotate(6deg)}
+.frame{position:absolute;inset:0;padding:10px}
+.frame-in{width:100%;height:100%;border-radius:28px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(150deg,var(--c1),#6d4fe0);color:#fff;transform:translate(var(--px,0),var(--py,0));transition:transform .3s var(--ease)}
 .frame-in img{width:100%;height:100%;object-fit:cover}
-.mono{font-size:5rem;font-weight:800;letter-spacing:-.05em;opacity:.75}
-@keyframes float{50%{transform:translateY(-10px)}}
-.hero .lead{font-size:clamp(1.05rem,2.4vw,1.3rem);max-width:34ch;margin:14px auto 0}
-.profession{font-size:clamp(1.15rem,3vw,1.6rem);font-weight:600;color:var(--accent);margin-top:8px}
+.mono{font-size:5rem;font-weight:800;letter-spacing:-.05em}
+.select{position:absolute;inset:-12px;border:1.5px solid var(--accent);pointer-events:none}
+.select i{position:absolute;width:11px;height:11px;background:#fff;border:1.5px solid var(--accent)}
+.select i:nth-child(1){left:-6px;top:-6px}.select i:nth-child(2){right:-6px;top:-6px}.select i:nth-child(3){left:-6px;bottom:-6px}.select i:nth-child(4){right:-6px;bottom:-6px}
+.cursor{position:absolute;right:-22px;bottom:-30px;z-index:2;pointer-events:none;animation:wander 7s ease-in-out infinite}
+.cursor::before{content:"";display:block;width:18px;height:20px;background:var(--c2);clip-path:polygon(0 0,100% 55%,45% 62%,20% 100%)}
+.cursor span{display:block;margin-left:14px;padding:3px 10px;border-radius:4px 12px 12px 12px;background:var(--c2);color:#fff;font-size:.8rem;font-weight:700}
+.sticker{position:absolute;z-index:2;max-width:60%;padding:8px 14px;border-radius:14px;font-size:.82rem;font-weight:800;box-shadow:var(--shadow);animation:float 6s ease-in-out infinite;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticker.s1{left:-26px;top:14%;background:#fff;color:#14225a;rotate:-8deg}
+.sticker.s2{right:-24px;top:38%;background:var(--c3);color:#2b1c00;rotate:7deg;animation-delay:-2s}
+.sticker.s3{left:-20px;bottom:12%;background:var(--c1);color:#fff;rotate:5deg;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-9px)}}
+@keyframes wander{50%{transform:translate(-14px,-12px)}}
+/* pita berjalan */
+.marquee{overflow:hidden;margin-top:44px;border-radius:18px;background:var(--c1);color:#fff;transform:rotate(-2deg);padding:13px 0}
+.marquee div{display:flex;width:max-content;animation:marquee 28s linear infinite}
+.marquee span{display:flex;align-items:center;gap:22px;padding-right:22px;font-weight:800;font-size:1.15rem;white-space:nowrap}
+.marquee span::after{content:"✦";color:var(--c3)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.block-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}
+.block-head h2{margin:0}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:min(72%,290px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none}
+.strip .work{scroll-snap-align:start}
+.bento{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.tilebox{display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:180px;padding:24px;border-radius:28px;text-decoration:none;color:var(--text);transition:transform .3s var(--ios)}
+.tilebox:hover{transform:translateY(-4px)}
+.tilebox>svg{width:30px;height:30px}
+.tilebox b{display:block;font-size:1.35rem;line-height:1.2;letter-spacing:-.02em;overflow-wrap:anywhere}
+.tilebox small{display:block;margin-top:6px;opacity:.82;font-size:.92rem}
+.tilebox.blue{background:linear-gradient(140deg,#2457e6,#5b3fd6);color:#fff}
+.tilebox.amber{background:var(--c3);color:#2b1c00}
+.cta{margin-top:56px;padding:40px 24px;border-radius:36px;text-align:center;color:#fff;background:radial-gradient(90% 120% at 0 0,#e0367f,transparent 60%),radial-gradient(90% 120% at 100% 100%,#2457e6,transparent 65%),#2a1a62}
+.cta h2{max-width:16ch;margin-inline:auto}
+.cta .row{justify-content:center;margin-top:20px}
+.cta .btn{background:#fff;color:#1b1650;border:0}
 .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:14px}
 .badge::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--dot);box-shadow:0 0 0 4px color-mix(in srgb,var(--dot) 22%,transparent)}
 
@@ -253,14 +297,15 @@ form{display:grid;gap:14px}
   .modal{border-radius:30px}
   .dock a{font-size:.72rem}
 }
+@media (min-width:640px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bento>:first-child{grid-column:1/-1}}
 @media (min-width:880px){
-  .hero{grid-template-columns:1.25fr .75fr;text-align:left;justify-items:start}
+  .hero{grid-template-columns:1.2fr .8fr;grid-template-areas:"title art" "info art";column-gap:48px;text-align:left;justify-items:start;align-items:center;min-height:min(640px,calc(100vh - 230px))}
+  .hero-title{align-self:end}.hero-info{align-self:start}
   .hero .row{justify-content:flex-start}
-  .hero .lead{margin-inline:0}
-  .hero .visual{order:2;justify-self:end}
-  .frame{width:370px}
+  .lead{margin-inline:0}
+  .visual{width:340px;justify-self:center}
+  .bento{grid-template-columns:1.4fr 1fr 1fr}.bento>:first-child{grid-column:auto}
 }
-@media (max-width:879px){.hero .visual{order:-1}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
@@ -473,14 +518,20 @@ const views = {
     const p = data.profile;
     const status = { available: ['Tersedia untuk bekerja', '#22a559'], limited: ['Ketersediaan terbatas', '#d68a00'], unavailable: ['Sedang tidak tersedia', '#c43d4b'] }[p.availability_status];
     const name = p.full_name || 'Irfan Kusnadi';
+    const words = name.split(/\s+/);
     const src = safeUrl(p.profile_image);
-    const frameIn = h('div', { class: 'frame-in' }, src ? smartImg(src, 'Foto ' + name, true) : h('span', { class: 'mono', 'aria-hidden': 'true' }, name.split(/\s+/).map(w => w[0]).slice(0, 2).join('')));
+    const frameIn = h('div', { class: 'frame-in' }, src ? smartImg(src, 'Foto ' + name, true) : h('span', { class: 'mono', 'aria-hidden': 'true' }, words.map(w => w[0]).slice(0, 2).join('')));
+    const skills = data.skills.map(x => x.name);
     const hero = h('section', { class: 'hero' },
-      h('div', { class: 'visual' }, h('div', { class: 'frame glass' }, frameIn)),
-      h('div', null,
+      h('div', { class: 'hero-title' },
         status && h('span', { class: 'badge glass', style: `--dot:${status[1]}` }, status[0]),
-        h('h1', null, name),
-        h('p', { class: 'profession' }, p.profession || 'Graphic Designer'),
+        h('h1', null, words.map((w, i) => [i ? ' ' : '', h('span', null, w)])),
+        h('p', { class: 'profession' }, p.profession || 'Graphic Designer')),
+      h('div', { class: 'visual' }, h('div', { class: 'layer a' }), h('div', { class: 'layer b' }), h('div', { class: 'frame' }, frameIn),
+        h('div', { class: 'select', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), h('i')),
+        skills.slice(0, 3).map((t, i) => h('span', { class: 'sticker s' + (i + 1), 'aria-hidden': 'true' }, t)),
+        h('div', { class: 'cursor', 'aria-hidden': 'true' }, h('span', null, words[0]))),
+      h('div', { class: 'hero-info' },
         p.headline && h('p', { class: 'lead muted' }, p.headline),
         p.location && h('div', { class: 'meta', style: 'justify-content:inherit' }, metaLine('map-pin', p.location)),
         h('div', { class: 'row' }, cvButton(), waButton('Hubungi Saya'))));
@@ -490,7 +541,30 @@ const views = {
         frameIn.style.setProperty('--py', ((e.clientY / innerHeight - .5) * 8).toFixed(1) + 'px');
       });
     }
-    return hero;
+    if (!p.full_name) return hero;
+
+    const works = data.projects.filter(x => safeUrl(x.image_url));
+    const topics = [...new Set([p.profession, ...skills, ...works.map(x => x.category)].filter(Boolean))];
+    const half = () => Array.from({ length: Math.ceil(8 / topics.length) }, () => topics).flat().map(t => h('span', null, t));
+    const edu = data.education.find(x => x.kind === 'formal');
+    const job = data.experiences.find(x => x.kind !== 'organization');
+    const box = (cls, href, ic, title, text) => h('a', { class: 'tilebox reveal ' + cls, href }, icon(ic), h('span', null, h('b', null, title), text && h('small', null, text)));
+    return [
+      hero,
+      topics.length > 0 && h('div', { class: 'marquee', 'aria-hidden': 'true' }, h('div', null, half(), half())),
+      works.length > 0 && h('section', { class: 'section' },
+        h('div', { class: 'block-head reveal' }, h('h2', null, 'Karya pilihan'), h('a', { class: 'btn sm', href: '#/portfolio' }, 'Semua karya')),
+        h('div', { class: 'strip' }, works.slice(0, 6).map((x, i, list) => h('button', { class: 'work', type: 'button', 'aria-label': 'Lihat ' + x.title, onclick: () => lightbox(list, i) },
+          smartImg(safeUrl(x.image_url), x.title), h('span', { class: 'cap' }, h('b', null, x.title), h('small', null, x.category)))))),
+      h('section', { class: 'section' },
+        h('div', { class: 'block-head reveal' }, h('h2', null, 'Kenalan dulu')),
+        h('div', { class: 'bento' },
+          box('blue', '#/about', 'user', p.bio || 'Tentang saya', 'Selengkapnya tentang saya'),
+          job && box('glass', '#/experience', 'briefcase', job.position || job.company, job.position ? job.company : job.location),
+          edu && box('amber', '#/education', 'graduation-cap', edu.degree || edu.institution, [edu.degree && edu.institution, years(edu)].filter(Boolean).join(', ')))),
+      h('section', { class: 'cta reveal' }, h('h2', null, 'Punya ide yang perlu divisualkan?'),
+        h('div', { class: 'row' }, waButton('Chat WhatsApp') || h('a', { class: 'btn', href: '#/contact' }, icon('message-circle'), 'Hubungi saya')))
+    ];
   },
   about() {
     const p = data.profile;
