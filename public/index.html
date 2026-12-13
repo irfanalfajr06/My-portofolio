@@ -336,7 +336,6 @@ form{display:grid;gap:14px}
   --bg1:#111114;--bg2:#111114;--text:#f2f0e8;--muted:#b9b7c2;--paper:#1b1b20;--ink:#f2f0e8;
   --accent:#8f9bff;--accent-ink:#10102a;--lime:#2e3a14;--lilac:#29244a;--coral:#46251f;
   --line:rgba(242,240,232,.18);--hard:#8f9bff;--field:#121216;--grid:rgba(242,240,232,.065)}
-main{overflow-x:clip}
 body{font-family:var(--body);background:var(--bg1) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/28px 28px;
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)}
 h1,h2,h3,.brand b,.appbar b,.stat b,.ring b{font-family:var(--display);letter-spacing:-.02em}
@@ -477,6 +476,38 @@ input:focus,select:focus,textarea:focus{box-shadow:4px 4px 0 var(--accent);outli
   .strip{grid-auto-columns:220px}
 }
 
+
+/* elemen latar */
+.decor{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.decor .d{position:absolute;width:86px;height:auto;overflow:visible;stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;fill:var(--paper);filter:drop-shadow(4px 4px 0 var(--hard));opacity:.9;animation:bob 9s ease-in-out infinite}
+.decor .star{right:-26px;top:17%;fill:var(--lime);animation:spin 26s linear infinite}
+.decor .ball{left:-40px;top:37%;width:100px;fill:var(--lilac);animation-delay:-2s}
+.decor .wave{right:4%;top:53%;width:96px;fill:none;stroke-width:7;animation-delay:-4s}
+.decor .tri{left:-22px;bottom:13%;width:54px;fill:var(--coral);animation-delay:-6s}
+.decor .plus{right:-14px;bottom:24%;width:62px;fill:var(--accent);animation-delay:-3s}
+.decor .arch{left:42%;bottom:-24px;width:96px;fill:var(--lilac);animation-delay:-5s}
+:root[data-theme=dark] .decor .d{opacity:.5}
+@keyframes bob{50%{transform:translateY(-16px) rotate(8deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lite .decor .d{animation:none}
+@media (min-width:880px){.decor .d{width:120px}.decor .ball{width:150px}.decor .tri{width:80px}.decor .plus{width:92px}.decor .wave{width:140px}.decor .arch{width:150px;left:8%}}
+/* 3. pita menyentuh tepi layar */
+html,body{overflow-x:clip}
+.ticker{width:106vw;margin-inline:calc(50% - 53vw);border-inline:0}
+/* kartu keahlian beranda */
+.skill-list{display:grid;gap:10px}
+.skill-row{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:2px solid var(--ink);border-radius:10px;background:var(--paper)}
+.skill-row i.dot{width:14px;height:14px;margin-top:5px;flex:none;border:2px solid var(--ink);border-radius:3px;background:var(--lime);transform:rotate(12deg)}
+.skill-row:nth-child(even) i.dot{background:var(--lilac)}
+.skill-row b{display:block;line-height:1.35}
+.skill-row small{display:block;color:var(--muted);line-height:1.45;margin-top:2px}
+.feature-note{margin:0 0 14px;color:var(--muted)}
+.bento{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))!important}
+.bento>:first-child{grid-column:auto!important}
+.pick{display:flex;flex-wrap:wrap;gap:10px}
+.pick label{display:flex;gap:8px;align-items:center;margin:0;padding:8px 12px;border:2px solid var(--ink);border-radius:10px;cursor:pointer}
+.box-title{margin-top:10px;padding-top:14px;border-top:2px dashed var(--line)}
+
 /* ---------- CV A4 ---------- */
 @page{size:A4;margin:14mm}
 @media print{
@@ -495,9 +526,9 @@ input:focus,select:focus,textarea:focus{box-shadow:4px 4px 0 var(--accent);outli
 </style>
 </head>
 <body>
+<div class="decor" aria-hidden="true"><svg class="d star" viewBox="0 0 100 100"><path d="M50 3 59 32 88 14 70 43 97 50 70 57 88 86 59 68 50 97 41 68 12 86 30 57 3 50 30 43 12 14 41 32Z"/></svg><svg class="d ball" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><path d="M6 50h88M50 6c-28 24-28 64 0 88M50 6c28 24 28 64 0 88" fill="none"/></svg><svg class="d wave" viewBox="0 0 100 60"><path d="M5 30Q20 5 35 30T65 30T95 30" fill="none"/></svg><svg class="d tri" viewBox="0 0 100 100"><path d="M50 8 94 86H6Z"/></svg><svg class="d plus" viewBox="0 0 100 100"><path d="M36 6h28v30h30v28H64v30H36V64H6V36h30Z"/></svg><svg class="d arch" viewBox="0 0 100 100"><path d="M8 92V50a42 42 0 0 1 84 0v42H66V50a16 16 0 0 0-32 0v42Z"/></svg></div>
 <a class="appbar" href="#/home"><span class="logo">IK</span><b>Irfan Kusnadi</b></a>
 <div class="top">
-  <button class="btn icon" id="install" type="button" aria-label="Pasang aplikasi" title="Pasang aplikasi" hidden><i data-lucide="download"></i></button>
   <button class="btn icon" id="theme" type="button" aria-label="Ganti tema"></button>
 </div>
 <main id="app" tabindex="-1"></main>
@@ -712,6 +743,31 @@ function skillGroups() {
   return Object.entries(groups);
 }
 
+const LINKS = [['about', 'About'], ['experience', 'Experience'], ['education', 'Pendidikan'], ['skills', 'Skills'], ['portfolio', 'Portfolio'], ['contact', 'Contact']];
+const LINK_ICON = { about: 'user', experience: 'briefcase', education: 'graduation-cap', skills: 'wrench', portfolio: 'images', contact: 'message-circle' };
+const MAX_HOME_SKILLS = 4;
+/* Pengaturan beranda disimpan sebagai JSON di site_settings (tidak perlu ubah database). */
+function homeConfig(settings) {
+  let c = {};
+  try { c = JSON.parse(settings.home_config || '{}') || {}; } catch { /* pakai bawaan */ }
+  return {
+    skillTitle: c.skillTitle || '', skillNote: c.skillNote || '', skillShow: c.skillShow !== false,
+    skillIds: Array.isArray(c.skillIds) ? c.skillIds : [],
+    introTitle: c.introTitle || '', introShow: c.introShow !== false,
+    boxes: ['about', 'experience', 'education', 'portfolio'].map((link, i) => ({ show: i < 3, title: '', text: '', link, ...(c.boxes?.[i] || {}) }))
+  };
+}
+/* Isi otomatis untuk kotak yang judul / keterangannya dikosongkan */
+function autoBox(link) {
+  const p = data.profile;
+  if (link === 'about') return [p.bio || 'Tentang saya', 'Selengkapnya tentang saya'];
+  if (link === 'experience') { const j = data.experiences.find(x => x.kind !== 'organization'); return j ? [j.position || j.company, j.position ? j.company : j.location] : ['Pengalaman', 'Riwayat kerja saya']; }
+  if (link === 'education') { const e = data.education.find(x => x.kind === 'formal'); return e ? [e.degree || e.institution, [e.degree && e.institution, years(e)].filter(Boolean).join(', ')] : ['Pendidikan', 'Riwayat pendidikan saya']; }
+  if (link === 'skills') return ['Skills', 'Kemampuan yang saya miliki'];
+  if (link === 'portfolio') return ['Portfolio', 'Lihat karya saya'];
+  return ['Hubungi saya', 'Mari terhubung'];
+}
+
 const views = {
   home() {
     const p = data.profile;
@@ -720,14 +776,18 @@ const views = {
     const src = safeUrl(p.profile_image);
     const works = data.projects.filter(x => safeUrl(x.image_url));
     const skills = data.skills.map(x => x.name);
-    const feature = (works.length || skills.length) ? h('div', { class: 'feature glass' },
-      h('div', { class: 'feature-head' }, ic(works.length ? 'images' : 'sparkles', true),
-        h('div', { class: 'grow' }, h('small', null, works.length ? 'Portfolio' : 'Kemampuan'), h('b', null, works.length ? 'Karya terbaru' : 'Yang saya kerjakan')),
-        h('a', { class: 'round', href: works.length ? '#/portfolio' : '#/skills', 'aria-label': 'Lihat semua' }, '›')),
-      h('div', { class: 'well' }, works.length
-        ? h('div', { class: 'strip' }, works.slice(0, 6).map((x, i, list) => h('button', { class: 'work', type: 'button', 'aria-label': 'Lihat ' + x.title, onclick: () => lightbox(list, i) },
-            smartImg(safeUrl(x.image_url), x.title), h('span', { class: 'cap' }, h('b', null, x.title)))))
-        : h('div', { class: 'chips' }, skills.map(t => h('span', { class: 'chip' }, t))))) : null;
+    const cfg = homeConfig(data.settings);
+    const picked = (cfg.skillIds.length ? data.skills.filter(x => cfg.skillIds.includes(x.id)) : data.skills).slice(0, MAX_HOME_SKILLS);
+    const cardHead = (mark, small, title, href) => h('div', { class: 'feature-head' }, ic(mark, true),
+      h('div', { class: 'grow' }, h('small', null, small), h('b', null, title)),
+      h('a', { class: 'round', href, 'aria-label': 'Lihat semua' }, '›'));
+    const skillCard = cfg.skillShow && (picked.length || cfg.skillNote) ? h('div', { class: 'feature glass' },
+      cardHead('sparkles', 'Kemampuan', cfg.skillTitle || 'Yang saya kerjakan', '#/skills'),
+      cfg.skillNote && h('p', { class: 'feature-note pre' }, cfg.skillNote),
+      h('div', { class: 'skill-list' }, picked.map(x => h('div', { class: 'skill-row' }, h('i', { class: 'dot', 'aria-hidden': 'true' }), h('span', null, h('b', null, x.name), x.description && h('small', null, x.description)))))) : null;
+    const workCard = works.length ? h('div', { class: 'feature glass' }, cardHead('images', 'Portfolio', 'Karya terbaru', '#/portfolio'),
+      h('div', { class: 'well' }, h('div', { class: 'strip' }, works.slice(0, 6).map((x, i, list) => h('button', { class: 'work', type: 'button', 'aria-label': 'Lihat ' + x.title, onclick: () => lightbox(list, i) },
+        smartImg(safeUrl(x.image_url), x.title), h('span', { class: 'cap' }, h('b', null, x.title))))))) : null;
     const first = (name.split(/\s+/)[0]);
     const typing = [...new Set([p.headline, ...skills, p.location && 'Berbasis di ' + p.location].filter(Boolean))];
     const hero = h('section', { class: 'hero' + (built.has('home') ? '' : ' first') },
@@ -745,22 +805,20 @@ const views = {
       typing.length > 0 && typer(typing),
       p.location && h('div', { class: 'meta' }, metaLine('map-pin', p.location)),
       h('div', { class: 'row' }, cvButton(), waButton('Hubungi Saya')),
-      feature);
+      skillCard, workCard);
     if (!p.full_name) return hero;
-    const edu = data.education.find(x => x.kind === 'formal');
-    const job = data.experiences.find(x => x.kind !== 'organization');
-    const box = (href, name, title, text) => h('a', { class: 'tilebox glass reveal', href }, ic(name, true), h('span', null, h('b', null, title), text && h('small', null, text)));
     const topics = [...new Set([p.profession, ...skills, ...works.map(x => x.category)].filter(Boolean))];
     const half = () => Array.from({ length: Math.ceil(8 / topics.length) }, () => topics).flat().map(t => h('span', null, t));
     return [
       hero,
       topics.length > 0 && h('div', { class: 'ticker', 'aria-hidden': 'true' }, h('div', null, half(), half())),
-      h('section', { class: 'section' },
-        h('div', { class: 'block-head reveal' }, h('h2', null, 'Kenalan dulu')),
-        h('div', { class: 'bento' },
-          box('#/about', 'user', p.bio || 'Tentang saya', 'Selengkapnya tentang saya'),
-          job && box('#/experience', 'briefcase', job.position || job.company, job.position ? job.company : job.location),
-          edu && box('#/education', 'graduation-cap', edu.degree || edu.institution, [edu.degree && edu.institution, years(edu)].filter(Boolean).join(', ')))),
+      cfg.introShow && cfg.boxes.some(b => b.show) && h('section', { class: 'section' },
+        h('div', { class: 'block-head reveal' }, h('h2', null, cfg.introTitle || 'Kenalan dulu')),
+        h('div', { class: 'bento' }, cfg.boxes.filter(b => b.show).map(b => {
+          const link = LINK_ICON[b.link] ? b.link : 'about', [title, text] = autoBox(link);
+          return h('a', { class: 'tilebox glass reveal', href: '#/' + link }, ic(LINK_ICON[link], true),
+            h('span', null, h('b', null, b.title || title), h('small', null, b.text || text)));
+        }))),
       ctaBlock('Punya ide yang perlu divisualkan?')
     ];
   },
@@ -964,10 +1022,11 @@ window.addEventListener('hashchange', () => {
 });
 
 /* ===================== ADMIN ===================== */
-const SECTIONS = [['overview', 'Overview'], ['profil', 'Profil'], ['tentang', 'Tentang Saya'], ['pengalaman', 'Pengalaman Kerja'], ['pendidikan', 'Pendidikan'], ['skills', 'Skills'], ['portfolio', 'Portfolio'], ['kontak', 'Kontak'], ['pengaturan', 'Pengaturan']];
+const SECTIONS = [['overview', 'Overview'], ['beranda', 'Beranda'], ['profil', 'Profil'], ['tentang', 'Tentang Saya'], ['pengalaman', 'Pengalaman Kerja'], ['pendidikan', 'Pendidikan'], ['skills', 'Skills'], ['portfolio', 'Portfolio'], ['kontak', 'Kontak'], ['pengaturan', 'Pengaturan']];
 const F = (name, label, type = 'text', extra = {}) => ({ name, label, type, ...extra });
 const PUB = F('is_published', 'Tampilkan di website', 'checkbox');
 const META = {
+  beranda: ['house', 'Atur kartu keahlian dan bagian kenalan di halaman depan', '#3243e0'],
   overview: ['layout-dashboard', 'Ringkasan kondisi websitemu', '#1f62d6'],
   profil: ['circle-user-round', 'Foto, nama, dan status yang tampil di halaman depan', '#1f62d6'],
   tentang: ['book-open', 'Cerita tentang dirimu', '#7a4fd6'],
@@ -1241,6 +1300,40 @@ const adminPages = {
           recent.length ? h('div', { class: 'recent' }, recent.map(x => smartImg(safeUrl(x.image_url), x.title)))
             : h('div', { class: 'empty' }, icon('image-plus'), h('p', null, 'Belum ada karya.'), h('a', { class: 'btn sm', href: '#/admin/portfolio', style: 'margin-top:12px' }, 'Unggah karya pertama'))))));
   },
+  async beranda(box, alive) {
+    const [s, skills] = await Promise.all([getSettings(), sb.from('skills').select('*').order('sort_order')]);
+    if (!alive()) return;
+    const list = must(skills, false), cfg = homeConfig(s);
+    const fields = [F('skillShow', 'Tampilkan kartu keahlian', 'checkbox'), F('skillTitle', 'Judul kartu', 'text', { hint: 'Kosongkan untuk "Yang saya kerjakan"' }), F('skillNote', 'Teks keterangan', 'textarea'),
+      F('introShow', 'Tampilkan bagian kenalan', 'checkbox'), F('introTitle', 'Judul bagian', 'text', { hint: 'Kosongkan untuk "Kenalan dulu"' })];
+    const values = { ...cfg };
+    const boxFields = cfg.boxes.map((b, i) => {
+      values[`b${i}show`] = b.show; values[`b${i}title`] = b.title; values[`b${i}text`] = b.text; values[`b${i}link`] = b.link;
+      return [F(`b${i}show`, 'Tampilkan kotak ini', 'checkbox'), F(`b${i}link`, 'Kalau ditekan membuka', 'select', { options: LINKS }),
+        F(`b${i}title`, 'Judul', 'text', { hint: 'Kosongkan agar terisi otomatis' }), F(`b${i}text`, 'Keterangan', 'textarea')];
+    });
+    const picks = list.map(x => h('input', { type: 'checkbox', value: x.id, checked: cfg.skillIds.includes(x.id), onchange: e => {
+      if (picks.filter(c => c.checked).length > MAX_HOME_SKILLS) { e.target.checked = false; toast(`Maksimal ${MAX_HOME_SKILLS} kemampuan.`, true); }
+    } }));
+    const save = h('button', { class: 'btn primary', type: 'submit' }, 'Simpan perubahan');
+    const draw = f => control(f, values[f.name]);
+    const form = h('form', { class: 'panel glass form-grid', novalidate: true, onsubmit: e => { e.preventDefault(); busy(save, async () => {
+      const v = readForm(form, [...fields, ...boxFields.flat()]);
+      const config = { skillShow: v.skillShow, skillTitle: v.skillTitle, skillNote: v.skillNote, skillIds: picks.filter(c => c.checked).map(c => c.value),
+        introShow: v.introShow, introTitle: v.introTitle, boxes: boxFields.map((_, i) => ({ show: v[`b${i}show`], title: v[`b${i}title`], text: v[`b${i}text`], link: v[`b${i}link`] })) };
+      await saveSettings({ home_config: JSON.stringify(config) });
+      toast('Beranda berhasil disimpan.');
+    }); } },
+      h('h3', { class: 'wide' }, 'Kartu keahlian'), fields.slice(0, 3).map(draw),
+      h('div', { class: 'wide' }, h('label', null, `Kemampuan yang tampil (maks. ${MAX_HOME_SKILLS})`),
+        list.length ? h('div', { class: 'pick' }, list.map((x, i) => h('label', null, picks[i], x.name + (x.is_published ? '' : ' (draf)')))) : h('p', { class: 'hint' }, 'Belum ada skill.'),
+        h('p', { class: 'hint' }, 'Kalau tidak ada yang dicentang, 4 skill teratas yang tampil. Keterangan tiap skill diisi di menu Skills.'),
+        h('a', { href: '#/admin/skills' }, 'Buka menu Skills')),
+      h('h3', { class: 'wide box-title' }, 'Bagian kenalan'), fields.slice(3).map(draw),
+      boxFields.map((group, i) => [h('h3', { class: 'wide box-title' }, 'Kotak ' + (i + 1)), group.map(draw)]),
+      save);
+    box.append(form);
+  },
   async profil(box, alive) {
     const p = await getProfile() || {};
     if (!alive()) return;
@@ -1401,15 +1494,6 @@ window.addEventListener('hashchange', e => { if (e.oldURL.includes('#/admin') &&
 sb?.auth.onAuthStateChange(event => { if (event === 'SIGNED_OUT' && adminOk) setTimeout(sessionExpired, 0); });
 
 /* ===================== PWA ===================== */
-let installPrompt = null;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; $('#install').hidden = false; });
-window.addEventListener('appinstalled', () => { $('#install').hidden = true; toast('Aplikasi terpasang.'); });
-const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-if (isIOS && !navigator.standalone) $('#install').hidden = false;
-$('#install').addEventListener('click', async () => {
-  if (!installPrompt) return toast(isIOS ? 'Di Safari: tekan tombol Bagikan, lalu "Tambah ke Layar Utama".' : 'Buka menu browser lalu pilih "Instal aplikasi".');
-  installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; $('#install').hidden = true;
-});
 if ('serviceWorker' in navigator) {
   let updating = false;
   navigator.serviceWorker.register('sw.js').then(reg => {
