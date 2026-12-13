@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Irfan Kusnadi — Graphic Designer</title>
 <meta name="description" content="CV digital dan portfolio Irfan Kusnadi, Graphic Designer.">
 <meta name="theme-color" content="#f1f0eb">
+<meta name="color-scheme" content="only light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Irfan Kusnadi">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,12 +14,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script>
-/* Terapkan tema sebelum halaman digambar */
-(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
-if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-document.documentElement.dataset.theme=t;})();
-</script>
 <style>
 :root{
   --bg1:#c5d5f3;--bg2:#e6e6f4;--text:#13224a;--muted:#3b4b75;
@@ -28,13 +23,6 @@ document.documentElement.dataset.theme=t;})();
   --rim:inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.55),inset 0 0 22px rgba(255,255,255,.18);
   --r1:#7ea2ea;--r2:#b9b6ea;--r3:#f1f4ff;--field:rgba(255,255,255,.66);--danger:#b4232f;
   --spring:cubic-bezier(.34,1.45,.5,1);--ios:cubic-bezier(.32,.72,0,1);--ease:cubic-bezier(.2,.8,.2,1);color-scheme:light;
-}
-:root[data-theme=dark]{
-  --bg1:#0a1230;--bg2:#131a38;--text:#eef2ff;--muted:#b3c0e4;
-  --glass:rgba(122,150,230,.12);--glass-strong:rgba(24,34,70,.92);--border:rgba(190,208,255,.2);
-  --line:rgba(190,208,255,.14);--shadow:0 20px 46px rgba(0,0,0,.4);--accent:#9dbaff;--accent-ink:#08112c;
-  --rim:inset 0 1.5px 1px rgba(200,218,255,.34),inset 0 -1px 1px rgba(200,218,255,.14),inset 0 0 24px rgba(130,160,255,.1);
-  --r1:#2f4ea8;--r2:#4a3f8f;--r3:#6d86d8;--field:rgba(6,12,32,.55);--danger:#ff9ca2;color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -230,8 +218,6 @@ form{display:grid;gap:14px}
 .tile svg{width:22px;height:22px}
 .status{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:.75rem;font-weight:700;margin-right:8px;--c:#8a6300;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
 .status.on{--c:#14733c}
-:root[data-theme=dark] .status{--c:#f2c266}
-:root[data-theme=dark] .status.on{--c:#6fdc9a}
 .login{max-width:420px;margin:4vh auto;padding:30px}
 .login .tile{width:58px;height:58px;border-radius:18px;background:var(--grad);color:#fff}
 
@@ -332,10 +318,6 @@ form{display:grid;gap:14px}
   --hard:var(--ink);--grad:var(--accent);--field:#fff;--rim:none;--shadow:5px 5px 0 var(--hard);--grid:rgba(19,19,22,.075);
   --display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--body:"Space Grotesk",system-ui,-apple-system,sans-serif}
-:root[data-theme=dark]{
-  --bg1:#111114;--bg2:#111114;--text:#f2f0e8;--muted:#b9b7c2;--paper:#1b1b20;--ink:#f2f0e8;
-  --accent:#8f9bff;--accent-ink:#10102a;--lime:#2e3a14;--lilac:#29244a;--coral:#46251f;
-  --line:rgba(242,240,232,.18);--hard:#8f9bff;--field:#121216;--grid:rgba(242,240,232,.065)}
 body{font-family:var(--body);background:var(--bg1) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/28px 28px;
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)}
 h1,h2,h3,.brand b,.appbar b,.stat b,.ring b{font-family:var(--display);letter-spacing:-.02em}
@@ -477,20 +459,13 @@ input:focus,select:focus,textarea:focus{box-shadow:4px 4px 0 var(--accent);outli
 }
 
 
-/* elemen latar */
-.decor{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.decor .d{position:absolute;width:86px;height:auto;overflow:visible;stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;fill:var(--paper);filter:drop-shadow(4px 4px 0 var(--hard));opacity:.9;animation:bob 9s ease-in-out infinite}
-.decor .star{right:-26px;top:17%;fill:var(--lime);animation:spin 26s linear infinite}
-.decor .ball{left:-40px;top:37%;width:100px;fill:var(--lilac);animation-delay:-2s}
-.decor .wave{right:4%;top:53%;width:96px;fill:none;stroke-width:7;animation-delay:-4s}
-.decor .tri{left:-22px;bottom:13%;width:54px;fill:var(--coral);animation-delay:-6s}
-.decor .plus{right:-14px;bottom:24%;width:62px;fill:var(--accent);animation-delay:-3s}
-.decor .arch{left:42%;bottom:-24px;width:96px;fill:var(--lilac);animation-delay:-5s}
-:root[data-theme=dark] .decor .d{opacity:.5}
-@keyframes bob{50%{transform:translateY(-16px) rotate(8deg)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-.lite .decor .d{animation:none}
-@media (min-width:880px){.decor .d{width:120px}.decor .ball{width:150px}.decor .tri{width:80px}.decor .plus{width:92px}.decor .wave{width:140px}.decor .arch{width:150px;left:8%}}
+/* cahaya lembut di latar */
+.glow{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.glow i{position:absolute;width:85vmax;height:85vmax;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);animation:drift 30s ease-in-out infinite alternate}
+.glow i:nth-child(1){--c:rgba(150,130,255,.34);top:-40vmax;right:-34vmax}
+.glow i:nth-child(2){--c:rgba(197,240,70,.30);top:28%;left:-52vmax;animation-duration:38s;animation-delay:-12s}
+.glow i:nth-child(3){--c:rgba(80,130,255,.24);bottom:-46vmax;right:-30vmax;animation-duration:44s;animation-delay:-20s}
+.lite .glow i,.navigating .glow i{animation-play-state:paused}
 /* 3. pita menyentuh tepi layar */
 html,body{overflow-x:clip}
 .ticker{width:106vw;margin-inline:calc(50% - 53vw);border-inline:0}
@@ -526,11 +501,8 @@ html,body{overflow-x:clip}
 </style>
 </head>
 <body>
-<div class="decor" aria-hidden="true"><svg class="d star" viewBox="0 0 100 100"><path d="M50 3 59 32 88 14 70 43 97 50 70 57 88 86 59 68 50 97 41 68 12 86 30 57 3 50 30 43 12 14 41 32Z"/></svg><svg class="d ball" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><path d="M6 50h88M50 6c-28 24-28 64 0 88M50 6c28 24 28 64 0 88" fill="none"/></svg><svg class="d wave" viewBox="0 0 100 60"><path d="M5 30Q20 5 35 30T65 30T95 30" fill="none"/></svg><svg class="d tri" viewBox="0 0 100 100"><path d="M50 8 94 86H6Z"/></svg><svg class="d plus" viewBox="0 0 100 100"><path d="M36 6h28v30h30v28H64v30H36V64H6V36h30Z"/></svg><svg class="d arch" viewBox="0 0 100 100"><path d="M8 92V50a42 42 0 0 1 84 0v42H66V50a16 16 0 0 0-32 0v42Z"/></svg></div>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
 <a class="appbar" href="#/home"><span class="logo">IK</span><b>Irfan Kusnadi</b></a>
-<div class="top">
-  <button class="btn icon" id="theme" type="button" aria-label="Ganti tema"></button>
-</div>
 <main id="app" tabindex="-1"></main>
 <nav class="dock glass" id="dock" aria-label="Menu utama"></nav>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
@@ -576,24 +548,6 @@ function toast(msg, isError) {
   $('#toasts').append(t); icons();
   setTimeout(() => t.remove(), isError ? 6000 : 3200);
 }
-
-/* ===================== Tema ===================== */
-function paintTheme() {
-  const dark = document.documentElement.dataset.theme === 'dark';
-  const btn = $('#theme');
-  btn.replaceChildren(window.lucide ? icon(dark ? 'sun' : 'moon') : (dark ? '☀' : '☾'));
-  btn.title = dark ? 'Mode terang' : 'Mode gelap';
-  $('meta[name=theme-color]').content = dark ? '#111114' : '#f1f0eb';
-  icons();
-}
-$('#theme').addEventListener('click', () => {
-  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  const apply = () => { document.documentElement.dataset.theme = next; store.set('theme', next); paintTheme(); };
-  if (document.startViewTransition && !reduced) document.startViewTransition(apply); else apply();
-});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-  if (!store.get('theme')) { document.documentElement.dataset.theme = e.matches ? 'dark' : 'light'; paintTheme(); }
-});
 
 /* ===================== Supabase ===================== */
 const CFG = window.APP_CONFIG || {};
@@ -1508,7 +1462,6 @@ if ('serviceWorker' in navigator) {
 }
 
 /* ===================== Mulai ===================== */
-paintTheme();
 render();
 loadPublic().then(() => { if (parseRoute()[0] !== 'admin') render(); });
 </script>
