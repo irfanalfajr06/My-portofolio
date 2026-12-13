@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Irfan Kusnadi — Graphic Designer</title>
 <meta name="description" content="CV digital dan portfolio Irfan Kusnadi, Graphic Designer.">
-<meta name="theme-color" content="#c5d5f3">
+<meta name="theme-color" content="#f1f0eb">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Irfan Kusnadi">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>
@@ -321,6 +323,160 @@ form{display:grid;gap:14px}
   .reveal{opacity:1;transform:none}
 }
 
+
+/* =================== NEOBRUTALISM PREMIUM =================== */
+:root,:root[data-theme=light]{
+  --bg1:#f1f0eb;--bg2:#f1f0eb;--text:#131316;--muted:#4d4c55;--paper:#fffefa;--ink:#131316;
+  --accent:#3243e0;--accent-ink:#fff;--lime:#d5f268;--lilac:#d9d2ff;--coral:#ffb4a1;
+  --glass:var(--paper);--glass-strong:var(--paper);--border:var(--ink);--line:rgba(19,19,22,.18);
+  --hard:var(--ink);--grad:var(--accent);--field:#fff;--rim:none;--shadow:5px 5px 0 var(--hard);--grid:rgba(19,19,22,.075);
+  --display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--body:"Space Grotesk",system-ui,-apple-system,sans-serif}
+:root[data-theme=dark]{
+  --bg1:#111114;--bg2:#111114;--text:#f2f0e8;--muted:#b9b7c2;--paper:#1b1b20;--ink:#f2f0e8;
+  --accent:#8f9bff;--accent-ink:#10102a;--lime:#2e3a14;--lilac:#29244a;--coral:#46251f;
+  --line:rgba(242,240,232,.18);--hard:#8f9bff;--field:#121216;--grid:rgba(242,240,232,.065)}
+main{overflow-x:clip}
+body{font-family:var(--body);background:var(--bg1) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/28px 28px;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)}
+h1,h2,h3,.brand b,.appbar b,.stat b,.ring b{font-family:var(--display);letter-spacing:-.02em}
+.page-head p,.head p{font-family:var(--serif);font-style:italic;font-size:1.35rem;line-height:1.2}
+.date,.when,.hint,.status,.meta,.chip,.dock a,.side nav a,.stat small,label,.win-bar{font-family:var(--mono)}
+.meta,.chip{font-size:.8rem}label{font-size:.78rem}
+
+/* permukaan */
+.glass,.work,.c-blue{background:var(--paper);border:2px solid var(--ink);border-radius:14px;box-shadow:var(--shadow);-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.lite .glass{background:var(--paper)}
+.btn,.chip,.round,.ic,.logo,.well,.when,.badge,input,select,textarea,.toast,.status,.tile,.side .out{border:2px solid var(--ink);border-radius:10px}
+.btn{background:var(--paper);box-shadow:4px 4px 0 var(--hard);font-family:var(--body);font-weight:700;transition:transform .15s var(--ios),box-shadow .15s var(--ios)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--hard)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--hard)}
+.btn:disabled{transform:none;box-shadow:2px 2px 0 var(--hard)}
+.btn.primary,.cta .btn{background:var(--accent);color:var(--accent-ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--hard)}
+.btn.sm{box-shadow:3px 3px 0 var(--hard)}
+button.chip[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--ink)}
+input,select,textarea{background:var(--field)}
+input:focus,select:focus,textarea:focus{box-shadow:4px 4px 0 var(--accent);outline:none}
+.ic{background:var(--lilac);box-shadow:3px 3px 0 var(--hard)}
+.ic.fill,.logo{background:var(--accent);color:var(--accent-ink);box-shadow:3px 3px 0 var(--hard)}
+.well{background:var(--bg1);box-shadow:none}
+.modal{border-radius:16px 16px 0 0}
+@media (min-width:640px){.modal{border-radius:16px}}
+.skel{border:2px dashed var(--line);border-radius:14px}
+
+/* beranda */
+.hero{gap:22px}
+.greet{display:block}
+.greet h1{font-size:clamp(3.4rem,18vw,7.4rem);line-height:.88;font-weight:800;text-transform:uppercase;margin:6px 0 10px}
+.greet h1 span{display:block}
+.greet h1 span+span{color:var(--paper);-webkit-text-stroke:2.5px var(--ink);text-shadow:5px 5px 0 var(--accent)}
+.greet .profession{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(2rem,8vw,3rem);line-height:1;color:var(--accent)}
+.date{display:inline-block;font-size:.75rem}
+.typed{font-family:var(--mono);font-size:.95rem;min-height:1.7em}
+.typed::before{content:"> ";color:var(--accent);font-weight:700}
+.typed span::after{content:"";display:inline-block;width:.55em;height:1.1em;margin-left:2px;vertical-align:-.18em;background:var(--accent);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.badge{box-shadow:3px 3px 0 var(--hard);background:var(--lime);font-family:var(--mono);font-size:.76rem}
+.win{padding:0;overflow:visible;position:relative}
+.win-bar{display:flex;align-items:center;gap:7px;padding:9px 12px;border-bottom:2px solid var(--ink);font-size:.72rem;background:var(--lilac);border-radius:12px 12px 0 0}
+.win-bar i{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);flex:none}
+.win-bar i:first-child{background:var(--coral)}.win-bar i:nth-child(2){background:var(--lime)}
+.win-bar span{margin-left:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.photo{aspect-ratio:1;display:grid;place-items:center;overflow:hidden;border-radius:0 0 12px 12px;background:var(--bg1) repeating-linear-gradient(45deg,transparent 0 14px,var(--grid) 14px 28px)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo .mono{font-family:var(--display);font-size:6rem}
+.who{position:relative;width:min(84%,370px);justify-self:center;margin:6px 0}
+.pointer{position:absolute;z-index:4;pointer-events:none;width:0;height:0}
+.pointer::before{content:"";position:absolute;width:22px;height:26px;background:var(--ink);clip-path:polygon(0 0,100% 62%,56% 66%,78% 100%,56% 100%,36% 72%,0 92%)}
+.pointer span{position:absolute;left:18px;top:24px;white-space:nowrap;padding:3px 10px;border:2px solid var(--ink);border-radius:8px;background:var(--accent);color:var(--accent-ink);font:700 .72rem var(--mono)}
+.who .pointer{right:104px;bottom:42px;animation:idle 5s ease-in-out 2.4s infinite}
+@keyframes idle{50%{transform:translate(-18px,-14px)}}
+.sel{position:absolute;inset:-9px;border:2px dashed var(--accent);border-radius:18px;pointer-events:none;opacity:0}
+.feature{padding:16px}
+.strip .work{border-radius:10px;box-shadow:none}
+.round{background:var(--lime);box-shadow:3px 3px 0 var(--hard)}
+.ticker{overflow:hidden;margin:44px -4px 0;padding:11px 0;background:var(--accent);color:var(--accent-ink);border:2px solid var(--ink);box-shadow:var(--shadow);transform:rotate(-1.2deg)}
+.ticker div{display:flex;width:max-content;animation:ticker 30s linear infinite}
+.ticker span{font:800 1.1rem var(--display);text-transform:uppercase;white-space:nowrap;padding-right:18px}
+.ticker span::after{content:"✳";margin-left:18px}
+@keyframes ticker{to{transform:translateX(-50%)}}
+.block-head h2{font-size:clamp(1.9rem,6vw,2.6rem)}
+.bento .tilebox:first-child{background:var(--lilac)}
+.bento .tilebox:nth-child(3){background:var(--lime)}
+.tilebox{transition:transform .2s var(--ios),box-shadow .2s}
+.tilebox:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--hard)}
+.cta{background:var(--lime);border-radius:16px}
+.cta h2{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(2.2rem,8vw,3.4rem);letter-spacing:0}
+
+/* halaman lain */
+.page-head{align-items:flex-end;margin-bottom:30px}
+.page-head h1{font-size:clamp(2.3rem,11vw,5rem);font-weight:800;text-transform:uppercase;line-height:.95}
+.page-head .ic{display:none}
+.about-grid>:nth-child(4n+1){background:var(--lilac)}.about-grid>:nth-child(4n+3){background:var(--lime)}
+.timeline::before{width:0;border-left:2px dashed var(--ink);left:4px;background:none}
+.timeline>.card::before{width:14px;height:14px;left:-26px;border-radius:3px;border:2px solid var(--ink);background:var(--accent);box-shadow:none}
+.when{background:var(--lime);box-shadow:none}
+.gallery .work{border:2px solid var(--ink)}
+.work .cap{background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none;border:2px solid var(--ink);border-radius:8px}
+
+/* menu bawah */
+.dock{border-radius:18px}
+.dock .pill::before,.dock a .ic{border-radius:11px}
+.dock .pill::before{background:var(--accent);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--hard)}
+.dock a .ic{background:transparent;border-color:transparent;box-shadow:none}
+.dock a[aria-current=page] .ic{color:var(--accent-ink)}
+.dock a[aria-current=page]::after{border-radius:1px;background:var(--ink)}
+.dock a[data-id=portfolio] .ic{border-radius:16px;background:var(--lime);color:var(--text);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--hard)}
+.dock a[data-id=portfolio][aria-current=page] .ic{background:var(--accent);color:var(--accent-ink)}
+
+/* admin */
+.side nav a .ic{background:var(--paper);box-shadow:none}
+.side nav a[aria-current=page] .ic{background:var(--accent);color:var(--accent-ink);box-shadow:3px 3px 0 var(--hard)}
+.side .out{background:var(--paper);box-shadow:3px 3px 0 var(--hard)}
+.side .foot{border-top:2px dashed var(--line)}
+.banner{background:var(--lilac);color:var(--text);border:2px solid var(--ink);border-radius:16px;box-shadow:var(--shadow)}
+.banner p{color:var(--text)}
+.banner .btn{background:var(--paper);color:var(--text);border-color:var(--ink);box-shadow:3px 3px 0 var(--hard)}
+.banner .btn.solid{background:var(--accent);color:var(--accent-ink)}
+.ring{background:conic-gradient(var(--accent) calc(var(--v)*1%),var(--paper) 0);border:2px solid var(--ink)}
+.ring>div{background:var(--paper);border:2px solid var(--ink)}
+.stat{transition:transform .2s var(--ios),box-shadow .2s}
+.stat:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--hard)}
+.bar{height:10px;border:2px solid var(--ink);background:var(--paper)}
+.todo{border-top:2px dashed var(--line)}
+.recent img{border:2px solid var(--ink);border-radius:10px}
+.view>.panel,.content .panel{animation:make .55s var(--ios) backwards}
+
+/* =================== ANIMASI "SEDANG DIRAKIT" =================== */
+.reveal{transform:none;transition:none}
+.reveal.in{animation:make .75s var(--ios) backwards}
+.reveal.in>*{animation:fill .35s .34s var(--ease) backwards}
+@keyframes make{
+  0%{opacity:0;transform:scale(.9) translateY(14px);border-style:dashed;box-shadow:0 0 0 var(--hard);background-color:transparent}
+  30%{opacity:1;transform:scale(1.015);border-style:dashed;box-shadow:0 0 0 var(--hard);background-color:transparent}
+  60%{border-style:dashed;box-shadow:0 0 0 var(--hard)}
+  100%{border-style:solid}}
+@keyframes fill{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 -12px -12px 0)}}
+/* kursor menarik jendela foto ke tempatnya, sekali saja */
+.first .who{animation:drag 1.5s var(--ios) .15s backwards}
+.first .who .sel{animation:selected 1.9s ease .15s}
+.first .greet h1 span{animation:wipe .65s steps(9) backwards}
+.first .greet h1 span+span{animation-delay:.45s}
+.first .greet .profession{animation:fill .6s .95s backwards}
+@keyframes drag{0%{opacity:0;transform:translate(42px,70px) rotate(7deg) scale(.82)}20%{opacity:1}75%{transform:translate(-6px,-5px) rotate(-1.4deg) scale(1.01)}100%{transform:none}}
+@keyframes selected{0%,82%{opacity:1}100%{opacity:0}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(-8px -12px -12px -4px)}}
+
+@media (min-width:880px){
+  .hero{grid-template-columns:1.25fr .75fr;column-gap:48px;align-items:start}
+  .greet,.hero>.badge,.hero>.lead,.hero>.typed,.hero>.meta,.hero>.row{grid-column:1}
+  .greet{grid-row:auto}
+  .who{grid-column:2;grid-row:1/span 6;align-self:center}
+  .photo{aspect-ratio:4/5}
+  .feature{grid-column:1/-1;grid-row:auto;margin-top:14px}
+  .strip{grid-auto-columns:220px}
+}
+
 /* ---------- CV A4 ---------- */
 @page{size:A4;margin:14mm}
 @media print{
@@ -339,7 +495,6 @@ form{display:grid;gap:14px}
 </style>
 </head>
 <body>
-<div class="aurora" aria-hidden="true"><svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"><defs><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="11"/></filter></defs><path d="M430 10 C300 60 330 200 170 230 S-40 330 -60 420" fill="none" style="stroke:var(--r1)" stroke-width="86" stroke-linecap="round" opacity=".75" filter="url(#soft)"/><path d="M430 10 C300 60 330 200 170 230 S-40 330 -60 420" fill="none" stroke="#fff" stroke-width="3" opacity=".28" transform="translate(0 -36)"/><path d="M-40 90 C90 120 60 260 220 340 S470 420 440 560" fill="none" style="stroke:var(--r2)" stroke-width="120" stroke-linecap="round" opacity=".6" filter="url(#soft)"/><path d="M-40 90 C90 120 60 260 220 340 S470 420 440 560" fill="none" stroke="#fff" stroke-width="3" opacity=".28" transform="translate(0 -50)"/><path d="M-60 560 C60 580 90 720 230 740 S420 820 470 760" fill="none" style="stroke:var(--r1)" stroke-width="96" stroke-linecap="round" opacity=".7" filter="url(#soft)"/><path d="M-60 560 C60 580 90 720 230 740 S420 820 470 760" fill="none" stroke="#fff" stroke-width="3" opacity=".28" transform="translate(0 -40)"/><path d="M450 250 C360 330 420 470 330 560" fill="none" style="stroke:var(--r3)" stroke-width="44" stroke-linecap="round" opacity=".55" filter="url(#soft)"/><path d="M450 250 C360 330 420 470 330 560" fill="none" stroke="#fff" stroke-width="3" opacity=".28" transform="translate(0 -18)"/></svg></div>
 <a class="appbar" href="#/home"><span class="logo">IK</span><b>Irfan Kusnadi</b></a>
 <div class="top">
   <button class="btn icon" id="install" type="button" aria-label="Pasang aplikasi" title="Pasang aplikasi" hidden><i data-lucide="download"></i></button>
@@ -397,7 +552,7 @@ function paintTheme() {
   const btn = $('#theme');
   btn.replaceChildren(window.lucide ? icon(dark ? 'sun' : 'moon') : (dark ? '☀' : '☾'));
   btn.title = dark ? 'Mode terang' : 'Mode gelap';
-  $('meta[name=theme-color]').content = dark ? '#0a1230' : '#c5d5f3';
+  $('meta[name=theme-color]').content = dark ? '#111114' : '#f1f0eb';
   icons();
 }
 $('#theme').addEventListener('click', () => {
@@ -466,14 +621,38 @@ function withTimeout(p, ms) {
 
 /* ===================== Komponen publik ===================== */
 let observer = null;
+const built = new Set();
+/* Teks mengetik bergantian, memakai data asli dari database */
+function typer(words) {
+  const out = h('span', { 'aria-hidden': 'true' }, reduced ? words[0] : '');
+  const el = h('p', { class: 'typed', 'aria-label': words.join(', ') }, out);
+  if (reduced) return el;
+  let w = 0, n = 0, dir = 1, started = false;
+  const tick = () => {
+    if (el.isConnected) started = true; else if (started) return;
+    n += dir; out.textContent = words[w].slice(0, n);
+    let wait = dir > 0 ? 70 : 32;
+    if (n >= words[w].length) { dir = -1; wait = 1700; }
+    else if (n <= 0) { dir = 1; w = (w + 1) % words.length; wait = 300; }
+    setTimeout(tick, wait);
+  };
+  setTimeout(tick, 900);
+  return el;
+}
 function observeReveal() {
   const els = app.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window)) return els.forEach(e => e.classList.add('in'));
   observer?.disconnect();
+  if (state.loading) return;
+  const [route] = parseRoute(), seen = built.has(route);
+  let order = 0;
   const below = [...els].filter(e => {
     if (e.getBoundingClientRect().top >= innerHeight) return true;
-    e.classList.remove('reveal'); return false;
+    // Animasi rakit hanya sekali per halaman agar tidak mengganggu saat bolak-balik.
+    if (seen) { e.classList.remove('reveal'); return false; }
+    e.style.animationDelay = (order++ * .13) + 's'; return true;
   });
+  built.add(route);
   observer = new IntersectionObserver(list => list.forEach(en => {
     if (en.isIntersecting) { en.target.classList.add('in'); observer.unobserve(en.target); }
   }), { threshold: .06 });
@@ -549,15 +728,21 @@ const views = {
         ? h('div', { class: 'strip' }, works.slice(0, 6).map((x, i, list) => h('button', { class: 'work', type: 'button', 'aria-label': 'Lihat ' + x.title, onclick: () => lightbox(list, i) },
             smartImg(safeUrl(x.image_url), x.title), h('span', { class: 'cap' }, h('b', null, x.title)))))
         : h('div', { class: 'chips' }, skills.map(t => h('span', { class: 'chip' }, t))))) : null;
-    const hero = h('section', { class: 'hero' },
+    const first = (name.split(/\s+/)[0]);
+    const typing = [...new Set([p.headline, ...skills, p.location && 'Berbasis di ' + p.location].filter(Boolean))];
+    const hero = h('section', { class: 'hero' + (built.has('home') ? '' : ' first') },
       h('div', { class: 'greet' },
-        h('div', null,
-          h('p', { class: 'date' }, new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })),
-          h('h1', null, name),
-          h('p', { class: 'profession' }, p.profession || 'Graphic Designer')),
-        h('div', { class: 'avatar glass' }, h('div', null, src ? smartImg(src, 'Foto ' + name, true) : h('span', { class: 'mono', 'aria-hidden': 'true' }, name.split(/\s+/).map(w => w[0]).slice(0, 2).join(''))))),
-      status && h('span', { class: 'badge glass', style: `--dot:${status[1]}` }, status[0]),
-      p.headline && h('p', { class: 'lead' }, p.headline),
+        h('p', { class: 'date' }, new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })),
+        h('h1', { 'aria-label': name }, name.split(/\s+/).map(w => h('span', { 'aria-hidden': 'true' }, w))),
+        h('p', { class: 'profession' }, p.profession || 'Graphic Designer')),
+      h('div', { class: 'who' },
+        h('div', { class: 'win glass' },
+          h('div', { class: 'win-bar' }, h('i'), h('i'), h('i'), h('span', null, first.toLowerCase() + '.design')),
+          h('div', { class: 'photo' }, src ? smartImg(src, 'Foto ' + name, true) : h('span', { class: 'mono', 'aria-hidden': 'true' }, name.split(/\s+/).map(w => w[0]).slice(0, 2).join('')))),
+        h('div', { class: 'sel', 'aria-hidden': 'true' }),
+        h('div', { class: 'pointer', 'aria-hidden': 'true' }, h('span', null, first))),
+      status && h('span', { class: 'badge', style: `--dot:${status[1]}` }, status[0]),
+      typing.length > 0 && typer(typing),
       p.location && h('div', { class: 'meta' }, metaLine('map-pin', p.location)),
       h('div', { class: 'row' }, cvButton(), waButton('Hubungi Saya')),
       feature);
@@ -565,8 +750,11 @@ const views = {
     const edu = data.education.find(x => x.kind === 'formal');
     const job = data.experiences.find(x => x.kind !== 'organization');
     const box = (href, name, title, text) => h('a', { class: 'tilebox glass reveal', href }, ic(name, true), h('span', null, h('b', null, title), text && h('small', null, text)));
+    const topics = [...new Set([p.profession, ...skills, ...works.map(x => x.category)].filter(Boolean))];
+    const half = () => Array.from({ length: Math.ceil(8 / topics.length) }, () => topics).flat().map(t => h('span', null, t));
     return [
       hero,
+      topics.length > 0 && h('div', { class: 'ticker', 'aria-hidden': 'true' }, h('div', null, half(), half())),
       h('section', { class: 'section' },
         h('div', { class: 'block-head reveal' }, h('h2', null, 'Kenalan dulu')),
         h('div', { class: 'bento' },
