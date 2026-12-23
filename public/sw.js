@@ -1,6 +1,6 @@
 // Naikkan VERSION setiap kali file website diubah.
-const VERSION = 'ik-v10';
-const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const VERSION = 'ik-v11';
+const SHELL = ['./', 'index.html', 'config.js', 'extras.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 const LIBS = [
   'https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js'
