@@ -72,7 +72,7 @@
     if (at >= 0) out.splice(at + 1, 0, more(out[at], 6));
     if (!links.length) return out;
     const section = h('section', { class: 'section' },
-      h('div', { class: 'block-head reveal' }, h('h2', null, 'Website buatan saya')),
+      h('div', { class: 'block-head reveal' }, h('h2', null, 'Website Buatan Saya')),
       h('div', { class: 'web-grid' }, links.map(x => h('a', { class: 'web-card glass reveal', href: safeUrl(x.url), target: '_blank', rel: 'noopener noreferrer' },
         h('span', { class: 'win-bar' }, h('i'), h('i'), h('i'), h('span', null, host(safeUrl(x.url)))),
         h('span', { class: 'web-shot' }, smartImg(shot(x), 'Preview ' + x.title)),
