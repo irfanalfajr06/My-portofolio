@@ -13,6 +13,8 @@
 .web-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
 .web-card{display:block;text-decoration:none;color:var(--text);overflow:hidden;padding:0}
 .web-card .win-bar span{margin-left:6px}
+.web-shot{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--bg1);border-bottom:2px solid var(--ink)}
+.web-shot img{width:100%;height:100%;object-fit:cover;object-position:top}
 .web-body{display:block;padding:18px}
 .web-body b{display:block;font:800 1.25rem var(--display);line-height:1.2;overflow-wrap:anywhere}
 .web-body small{display:block;margin-top:6px;color:var(--muted);overflow-wrap:anywhere}
@@ -38,17 +40,20 @@
 }`;
   document.head.append(style);
 
-  /* ---------- Halaman utama ---------- */
-  const home = views.home;
-  views.home = function () {
-    const out = home.call(views), links = published();
+  /* Gambar preview: unggahan sendiri, atau tangkapan layar otomatis bila kosong */
+  const shot = x => safeUrl(x.image || '') || 'https://s.wordpress.com/mshots/v1/' + encodeURIComponent(safeUrl(x.url)) + '?w=800&h=500';
+
+  /* ---------- Halaman Portfolio ---------- */
+  const portfolio = views.portfolio;
+  views.portfolio = function () {
+    const out = portfolio.call(views), links = published();
     if (!links.length) return out;
     const section = h('section', { class: 'section' },
       h('div', { class: 'block-head reveal' }, h('h2', null, 'Website buatan saya')),
       h('div', { class: 'web-grid' }, links.map(x => h('a', { class: 'web-card glass reveal', href: safeUrl(x.url), target: '_blank', rel: 'noopener noreferrer' },
         h('span', { class: 'win-bar' }, h('i'), h('i'), h('i'), h('span', null, host(safeUrl(x.url)))),
+        h('span', { class: 'web-shot' }, smartImg(shot(x), 'Preview ' + x.title)),
         h('span', { class: 'web-body' }, h('b', null, x.title), x.description && h('small', null, x.description), h('em', null, 'Kunjungi website'))))));
-    if (!Array.isArray(out)) return [out, section];
     out.splice(out.length - 1, 0, section); // sebelum blok ajakan di paling bawah
     return out;
   };
@@ -62,6 +67,7 @@
   function edit(links, index, done) {
     const row = links[index];
     const submit = h('button', { class: 'btn primary', type: 'submit' }, 'Simpan');
+    const img = imageField({ url: row?.image || '', path: row?.imagePath || '', folder: 'projects/web' }); // subfolder: aman dari 'Bersihkan file'
     let ov;
     const form = h('form', { novalidate: true, onsubmit: e => {
       e.preventDefault();
@@ -70,15 +76,19 @@
         if (!/^[a-z][a-z0-9+.-]*:/i.test(v.url)) v.url = 'https://' + v.url;
         if (!safeUrl(v.url)) throw new Error('Link harus diawali https://');
         const next = await load();
+        const r = await img.resolve();
+        v.image = r.url; v.imagePath = r.path;
         if (row) {
           const at = next.findIndex(x => x.url === row.url && x.title === row.title);
           if (at < 0) throw new Error('Data sudah berubah. Muat ulang halaman.');
           next[at] = v;
         } else next.push(v);
-        await save(next);
+        try { await save(next); } catch (err) { if (r.uploaded) await removeFile(r.uploaded); throw err; }
+        if (row?.imagePath && row.imagePath !== r.path) await removeFile(row.imagePath);
         toast('Link website disimpan.'); ov.close(); done();
       });
     } }, fields.map(f => control(f, row ? row[f.name] : f.name === 'published' ? true : '')),
+      h('p', { class: 'hint' }, 'Gambar preview: kalau dikosongkan, tangkapan layar website diambil otomatis.'), img.node,
       h('div', { class: 'row', style: 'justify-content:flex-end' }, h('button', { class: 'btn', type: 'button', onclick: () => ov.close() }, 'Batal'), submit));
     const title = row ? 'Ubah link website' : 'Tambah link website';
     ov = openOverlay(h('div', { class: 'modal glass' }, h('h3', { style: 'margin-bottom:16px' }, title), form), { cls: 'form', label: title });
@@ -105,7 +115,7 @@
           button('Hapus', 'trash-2', async e => {
             const btn = e.currentTarget;
             if (!await confirmBox('Hapus link?', `"${x.title}" akan dihapus permanen.`)) return;
-            busy(btn, async () => { await save(links.filter((_, n) => n !== i)); toast('Link dihapus.'); reload(); });
+            busy(btn, async () => { await save(links.filter((_, n) => n !== i)); await removeFile(x.imagePath); toast('Link dihapus.'); reload(); });
           }))))
         : h('div', { class: 'empty glass' }, h('p', null, 'Belum ada link website.'))));
   }
