@@ -16,6 +16,8 @@
 .web-shot{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--bg1);border-bottom:2px solid var(--ink)}
 .web-shot img{width:100%;height:100%;object-fit:cover;object-position:top}
 .web-body{display:block;padding:18px}
+.limit-6>:nth-child(n+7),.limit-3>:nth-child(n+4){display:none}
+.more{justify-content:center;margin-top:18px}
 .web-body b{display:block;font:800 1.25rem var(--display);line-height:1.2;overflow-wrap:anywhere}
 .web-body small{display:block;margin-top:6px;color:var(--muted);overflow-wrap:anywhere}
 .web-body em{display:inline-block;margin-top:14px;font-style:normal;font-weight:700;color:var(--accent)}
@@ -44,9 +46,30 @@
   const shot = x => safeUrl(x.image || '') || 'https://s.wordpress.com/mshots/v1/' + encodeURIComponent(safeUrl(x.url)) + '?w=800&h=500';
 
   /* ---------- Halaman Portfolio ---------- */
+  /* Tampilkan sebagian dulu, sisanya lewat tombol */
+  function more(grid, max) {
+    const cls = 'limit-' + max;
+    const button = h('button', { class: 'btn', type: 'button', 'aria-expanded': 'false' }, 'Lihat lebih banyak');
+    const row = h('div', { class: 'row more' }, button);
+    const set = open => {
+      grid.classList.toggle(cls, !open);
+      button.textContent = open ? 'Lihat lebih sedikit' : 'Lihat lebih banyak';
+      button.setAttribute('aria-expanded', String(open));
+      row.hidden = grid.children.length <= max;
+    };
+    button.addEventListener('click', () => {
+      [...grid.children].slice(max).forEach(el => el.classList.remove('reveal'));
+      set(grid.classList.contains(cls));
+    });
+    new MutationObserver(() => set(false)).observe(grid, { childList: true }); // ganti filter: ringkas lagi
+    set(false);
+    return row;
+  }
   const portfolio = views.portfolio;
   views.portfolio = function () {
     const out = portfolio.call(views), links = published();
+    const at = out.findIndex(el => el && el.classList && el.classList.contains('gallery'));
+    if (at >= 0) out.splice(at + 1, 0, more(out[at], 6));
     if (!links.length) return out;
     const section = h('section', { class: 'section' },
       h('div', { class: 'block-head reveal' }, h('h2', null, 'Website buatan saya')),
@@ -54,6 +77,8 @@
         h('span', { class: 'win-bar' }, h('i'), h('i'), h('i'), h('span', null, host(safeUrl(x.url)))),
         h('span', { class: 'web-shot' }, smartImg(shot(x), 'Preview ' + x.title)),
         h('span', { class: 'web-body' }, h('b', null, x.title), x.description && h('small', null, x.description), h('em', null, 'Kunjungi website'))))));
+    const grid = section.querySelector('.web-grid');
+    section.append(more(grid, 3));
     out.splice(out.length - 1, 0, section); // sebelum blok ajakan di paling bawah
     return out;
   };
