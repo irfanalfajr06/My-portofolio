@@ -1,5 +1,15 @@
 // Dijalankan Netlify saat build: menulis public/config.js dari environment variable.
 const fs = require('fs');
+
+// Sisipkan public/extras.js (link website + desain CV) tanpa mengubah index.html asli di repo.
+const page = 'public/index.html';
+const html = fs.readFileSync(page, 'utf8');
+if (!html.includes('src="extras.js"')) {
+  const at = html.lastIndexOf('</body>');
+  if (at < 0) throw new Error('Tag </body> tidak ditemukan di index.html.');
+  fs.writeFileSync(page, html.slice(0, at) + '<script src="extras.js"></script>\n' + html.slice(at));
+}
+
 const url = (process.env.SUPABASE_URL || '').trim();
 const key = (process.env.SUPABASE_ANON_KEY || '').trim();
 
